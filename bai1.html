@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Bài 1 | Thao tác với tệp tin và thư mục</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --navy: #173360;
+      --blue: #7895cf;
+      --blue-medium: #9eb5e4;
+      --blue-light: #dce8ff;
+      --blue-pale: #f2f6ff;
+      --cream: #f8f6ee;
+      --lime: #e7f29d;
+      --white: #ffffff;
+
+      --text: #203763;
+      --muted: #607096;
+      --line: rgba(71, 99, 160, 0.16);
+      --glass: rgba(255, 255, 255, 0.68);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+
+      background:
+        radial-gradient(
+          circle at 10% 12%,
+          rgba(255, 255, 255, 0.9),
+          transparent 22%
+        ),
+        radial-gradient(
+          circle at 88% 80%,
+          rgba(202, 216, 249, 0.55),
+          transparent 30%
+        ),
+        linear-gradient(
+          145deg,
+          #eef4ff 0%,
+          #f8f9ff 55%,
+          #e1ebff 100%
+        );
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==================================================
+       HEADER
+    ================================================== */
+
+    header {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      min-height: 76px;
+      padding: 0 6%;
+
+      border-bottom: 1px solid rgba(255, 255, 255, 0.62);
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(93, 121, 181, 0.9),
+          rgba(145, 169, 217, 0.86)
+        );
+
+      box-shadow: 0 12px 34px rgba(52, 78, 133, 0.12);
+
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      color: var(--white);
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      padding: 10px 15px;
+
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+
+      background: rgba(255, 255, 255, 0.1);
+
+      transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: var(--navy);
+      background: var(--lime);
+      border-color: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    /* ==================================================
+       LAYOUT
+    ================================================== */
+
+    .layout {
+      width: min(1320px, calc(100% - 48px));
+      margin: 34px auto 80px;
+
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    /* ==================================================
+       SIDEBAR
+    ================================================== */
+
+    aside {
+      position: sticky;
+      top: 108px;
+      height: fit-content;
+
+      padding: 23px 17px;
+
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 26px;
+
+      background:
+        linear-gradient(
+          150deg,
+          rgba(255, 255, 255, 0.82),
+          rgba(218, 230, 255, 0.68)
+        );
+
+      box-shadow:
+        0 24px 55px rgba(56, 82, 139, 0.11),
+        inset 0 0 30px rgba(255, 255, 255, 0.28);
+
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+    }
+
+    .aside-title {
+      margin: 0 0 17px 9px;
+
+      color: var(--blue);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .lesson-menu {
+      display: grid;
+      gap: 8px;
+
+      margin: 0;
+      padding: 0;
+
+      list-style: none;
+    }
+
+    .lesson-menu a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 9px;
+      align-items: center;
+
+      min-height: 52px;
+      padding: 11px 12px;
+
+      border: 1px solid transparent;
+      border-radius: 14px;
+
+      color: #627196;
+      font-size: 0.83rem;
+      line-height: 1.4;
+
+      transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .lesson-menu a::before {
+      color: rgba(66, 92, 153, 0.44);
+      font-family: "Italiana", serif;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .lesson-menu li:nth-child(1) a::before {
+      content: "01";
+    }
+
+    .lesson-menu li:nth-child(2) a::before {
+      content: "02";
+    }
+
+    .lesson-menu li:nth-child(3) a::before {
+      content: "03";
+    }
+
+    .lesson-menu li:nth-child(4) a::before {
+      content: "04";
+    }
+
+    .lesson-menu li:nth-child(5) a::before {
+      content: "05";
+    }
+
+    .lesson-menu li:nth-child(6) a::before {
+      content: "06";
+    }
+
+    .lesson-menu a:hover {
+      color: var(--navy);
+      border-color: rgba(102, 132, 196, 0.16);
+      background: rgba(224, 234, 255, 0.75);
+      transform: translateX(3px);
+    }
+
+    .lesson-menu a.active {
+      color: var(--navy);
+      font-weight: 700;
+
+      border-color: rgba(89, 117, 180, 0.12);
+
+      background:
+        linear-gradient(
+          100deg,
+          var(--lime),
+          #f3f7ca
+        );
+
+      box-shadow: 0 13px 25px rgba(73, 99, 155, 0.1);
+    }
+
+    /* ==================================================
+       MAIN
+    ================================================== */
+
+    main {
+      min-width: 0;
+    }
+
+    /* ==================================================
+       INTRO
+    ================================================== */
+
+    .intro-box {
+      position: relative;
+      overflow: hidden;
+
+      min-height: 310px;
+      padding: 42px;
+
+      border: 1px solid rgba(255, 255, 255, 0.66);
+      border-radius: 34px;
+
+      color: var(--white);
+
+      background:
+        radial-gradient(
+          circle at 85% 18%,
+          rgba(255, 255, 255, 0.25),
+          transparent 25%
+        ),
+        radial-gradient(
+          circle at 12% 85%,
+          rgba(213, 228, 255, 0.24),
+          transparent 27%
+        ),
+        linear-gradient(
+          135deg,
+          #6e8ac7 0%,
+          #8da8dd 48%,
+          #bed0f3 100%
+        );
+
+      box-shadow: 0 30px 70px rgba(51, 77, 134, 0.18);
+    }
+
+    .intro-box::before {
+      position: absolute;
+      inset: 0;
+
+      content: "";
+
+      pointer-events: none;
+
+      background:
+        repeating-linear-gradient(
+          120deg,
+          transparent 0 44px,
+          rgba(255, 255, 255, 0.04) 45px 46px
+        );
+    }
+
+    .intro-box::after {
+      position: absolute;
+      right: -65px;
+      bottom: -85px;
+
+      width: 250px;
+      height: 250px;
+
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 50%;
+
+      content: "";
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      margin-bottom: 17px;
+
+      color: var(--lime);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .badge::before {
+      width: 34px;
+      height: 1px;
+      content: "";
+      background: var(--lime);
+    }
+
+    h1,
+    h2 {
+      font-family: "Playfair Display", serif;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0 0 16px;
+
+      font-size: clamp(2.3rem, 5vw, 4.5rem);
+      font-weight: 500;
+      line-height: 1.02;
+    }
+
+    .intro-box p {
+      max-width: 790px;
+
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .pdf-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      min-height: 48px;
+      margin-top: 24px;
+      padding: 0 20px;
+
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      border-radius: 999px;
+
+      color: var(--navy);
+      font-weight: 700;
+
+      background: var(--white);
+
+      box-shadow: 0 14px 32px rgba(51, 76, 130, 0.16);
+
+      transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .pdf-button:hover {
+      background: var(--lime);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(51, 76, 130, 0.24);
+    }
+
+    /* ==================================================
+       CONTENT
+    ================================================== */
+
+    .content-box {
+      position: relative;
+
+      margin-top: 24px;
+      padding: 40px;
+
+      border: 1px solid rgba(90, 119, 183, 0.14);
+      border-radius: 32px;
+
+      background: rgba(255, 255, 255, 0.76);
+
+      box-shadow: 0 28px 60px rgba(56, 80, 133, 0.09);
+
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .content-box::before {
+      position: absolute;
+      top: 0;
+      left: 39px;
+
+      width: 105px;
+      height: 5px;
+
+      border-radius: 0 0 999px 999px;
+
+      content: "";
+
+      background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--lime)
+      );
+    }
+
+    .content-section {
+      padding: 24px 0;
+
+      border-bottom: 1px solid rgba(79, 105, 164, 0.12);
+    }
+
+    .content-section:first-child {
+      padding-top: 0;
+    }
+
+    .content-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .content-heading {
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 15px;
+      align-items: start;
+    }
+
+    .content-number {
+      color: rgba(81, 109, 173, 0.4);
+      font-family: "Italiana", serif;
+      font-size: 2.7rem;
+      line-height: 1;
+    }
+
+    h2 {
+      margin: 3px 0 13px;
+
+      color: var(--navy);
+      font-size: 1.55rem;
+      font-weight: 600;
+    }
+
+    .content-box p,
+    .content-box li {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    ul {
+      margin-top: 13px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    li::marker {
+      color: var(--blue);
+    }
+
+    .highlight {
+      position: relative;
+
+      margin-top: 27px;
+      padding: 23px 24px 23px 58px;
+
+      border: 1px solid rgba(112, 139, 198, 0.16);
+      border-radius: 20px;
+
+      color: #506181;
+      line-height: 1.75;
+
+      background:
+        linear-gradient(
+          120deg,
+          rgba(230, 240, 255, 0.92),
+          rgba(239, 246, 194, 0.58)
+        );
+    }
+
+    .highlight::before {
+      position: absolute;
+      top: 21px;
+      left: 22px;
+
+      content: "✦";
+
+      color: var(--blue);
+      font-size: 1.45rem;
+    }
+
+    .highlight strong {
+      color: var(--navy);
+    }
+
+    .next-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-height: 49px;
+      margin-top: 28px;
+      padding: 0 21px;
+
+      border: 1px solid rgba(58, 84, 145, 0.12);
+      border-radius: 999px;
+
+      color: var(--white);
+      font-weight: 700;
+
+      background:
+        linear-gradient(
+          90deg,
+          #5978bc,
+          #89a3d8
+        );
+
+      box-shadow: 0 14px 30px rgba(59, 85, 145, 0.16);
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .next-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px rgba(59, 85, 145, 0.24);
+    }
+
+    /* ==================================================
+       DECORATION
+    ================================================== */
+
+    .floating-star {
+      position: absolute;
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 4rem;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .star-one {
+      top: 26px;
+      right: 35px;
+    }
+
+    .star-two {
+      right: 155px;
+      bottom: 26px;
+
+      font-size: 2.2rem;
+      animation-delay: -2s;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(9deg);
+      }
+    }
+
+    /* ==================================================
+       RESPONSIVE
+    ================================================== */
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .lesson-menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        min-height: 68px;
+        padding: 0 4%;
+      }
+
+      .brand {
+        font-size: 1.25rem;
+      }
+
+      .back-link {
+        padding: 8px 11px;
+        font-size: 0.75rem;
+      }
+
+      .layout {
+        width: min(100% - 24px, 1320px);
+        margin-top: 20px;
+      }
+
+      .lesson-menu {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-box,
+      .content-box {
+        padding: 26px;
+      }
+
+      .intro-box {
+        min-height: auto;
+      }
+
+      .content-heading {
+        grid-template-columns: 42px 1fr;
+      }
+
+      .content-number {
+        font-size: 2.1rem;
+      }
+
+      .highlight {
+        padding-left: 22px;
+      }
+
+      .highlight::before {
+        position: static;
+        display: block;
+        margin-bottom: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">Trúc Linh.</div>
+
+    <a class="back-link" href="index.html">
+      ← Quay về Portfolio
+    </a>
+  </header>
+
+  <div class="layout">
+
+    <aside>
+      <p class="aside-title">
+        Danh sách bài thực hành
+      </p>
+
+      <ul class="lesson-menu">
+        <li>
+          <a class="active" href="bai1.html">
+            Quản lý tệp &amp; thư mục
+          </a>
+        </li>
+
+        <li>
+          <a href="bai2.html">
+            Đánh giá học thuật
+          </a>
+        </li>
+
+        <li>
+          <a href="bai3.html">
+            Viết prompt hiệu quả
+          </a>
+        </li>
+
+        <li>
+          <a href="bai4.html">
+            Hợp tác trực tuyến
+          </a>
+        </li>
+
+        <li>
+          <a href="bai5.html">
+            Sáng tạo nội dung với AI
+          </a>
+        </li>
+
+        <li>
+          <a href="bai6.html">
+            Sử dụng AI có trách nhiệm
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <section class="intro-box">
+        <span class="floating-star star-one">✦</span>
+        <span class="floating-star star-two">✧</span>
+
+        <div class="intro-content">
+          <span class="badge">
+            Báo cáo thực hành · Chủ đề 1
+          </span>
+
+          <h1>
+            Thao tác cơ bản với tệp tin và thư mục
+          </h1>
+
+          <p>
+            Bài thực hành giúp mình xây dựng cách lưu trữ học liệu số rõ ràng,
+            khoa học và thuận tiện cho việc tìm kiếm, chỉnh sửa cũng như chia sẻ.
+          </p>
+
+          <a
+            class="pdf-button"
+            href="./pdf/bai1-thao-tac-tep-tin-va-thu-muc.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            ↓ Xem báo cáo PDF
+          </a>
+        </div>
+      </section>
+
+      <section class="content-box">
+
+        <article class="content-section">
+          <div class="content-heading">
+            <div class="content-number">01</div>
+
+            <div>
+              <h2>Mục tiêu</h2>
+
+              <p>
+                Thực hành các thao tác cơ bản với tệp tin và thư mục, đồng thời
+                hình thành thói quen tổ chức tài liệu học tập khoa học trên máy tính.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="content-heading">
+            <div class="content-number">02</div>
+
+            <div>
+              <h2>Nội dung thực hiện</h2>
+
+              <ul>
+                <li>
+                  Tạo thư mục chính cho học kỳ và các thư mục con theo từng môn học.
+                </li>
+
+                <li>
+                  Đặt tên tệp theo quy tắc thống nhất:
+                  môn học – nội dung – ngày cập nhật.
+                </li>
+
+                <li>
+                  Thực hành tạo mới, đổi tên, sao chép, di chuyển và xóa
+                  tệp hoặc thư mục.
+                </li>
+
+                <li>
+                  Phân loại tài liệu thành bài tập, tài liệu tham khảo,
+                  hình ảnh và sản phẩm cuối cùng.
+                </li>
+
+                <li>
+                  Kiểm tra dung lượng, vị trí lưu trữ và sao lưu
+                  các tài liệu quan trọng.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="content-heading">
+            <div class="content-number">03</div>
+
+            <div>
+              <h2>Kết quả</h2>
+
+              <p>
+                Mình đã xây dựng được một hệ thống thư mục học tập dễ theo dõi.
+                Cách tổ chức này giúp giảm thời gian tìm tài liệu và hỗ trợ
+                quản lý sản phẩm cho các môn học khác.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <div class="highlight">
+          <strong>Điều rút ra:</strong>
+          Một cấu trúc tệp rõ ràng là nền tảng cho việc học và làm việc số
+          hiệu quả, đặc biệt khi cần lưu trữ nhiều tài liệu hoặc phối hợp
+          trong các dự án nhóm.
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Bài 1 | Thao tác với tệp tin và thư mục</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --navy: #173360;
+      --blue: #7895cf;
+      --blue-medium: #9eb5e4;
+      --blue-light: #dce8ff;
+      --blue-pale: #f2f6ff;
+      --cream: #f8f6ee;
+      --lime: #e7f29d;
+      --white: #ffffff;
+
+      --text: #203763;
+      --muted: #607096;
+      --line: rgba(71, 99, 160, 0.16);
+      --glass: rgba(255, 255, 255, 0.68);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+
+      background:
+        radial-gradient(
+          circle at 10% 12%,
+          rgba(255, 255, 255, 0.9),
+          transparent 22%
+        ),
+        radial-gradient(
+          circle at 88% 80%,
+          rgba(202, 216, 249, 0.55),
+          transparent 30%
+        ),
+        linear-gradient(
+          145deg,
+          #eef4ff 0%,
+          #f8f9ff 55%,
+          #e1ebff 100%
+        );
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==================================================
+       HEADER
+    ================================================== */
+
+    header {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      min-height: 76px;
+      padding: 0 6%;
+
+      border-bottom: 1px solid rgba(255, 255, 255, 0.62);
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(93, 121, 181, 0.9),
+          rgba(145, 169, 217, 0.86)
+        );
+
+      box-shadow: 0 12px 34px rgba(52, 78, 133, 0.12);
+
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      color: var(--white);
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      padding: 10px 15px;
+
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+
+      background: rgba(255, 255, 255, 0.1);
+
+      transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: var(--navy);
+      background: var(--lime);
+      border-color: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    /* ==================================================
+       LAYOUT
+    ================================================== */
+
+    .layout {
+      width: min(1320px, calc(100% - 48px));
+      margin: 34px auto 80px;
+
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    /* ==================================================
+       SIDEBAR
+    ================================================== */
+
+    aside {
+      position: sticky;
+      top: 108px;
+      height: fit-content;
+
+      padding: 23px 17px;
+
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 26px;
+
+      background:
+        linear-gradient(
+          150deg,
+          rgba(255, 255, 255, 0.82),
+          rgba(218, 230, 255, 0.68)
+        );
+
+      box-shadow:
+        0 24px 55px rgba(56, 82, 139, 0.11),
+        inset 0 0 30px rgba(255, 255, 255, 0.28);
+
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+    }
+
+    .aside-title {
+      margin: 0 0 17px 9px;
+
+      color: var(--blue);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .lesson-menu {
+      display: grid;
+      gap: 8px;
+
+      margin: 0;
+      padding: 0;
+
+      list-style: none;
+    }
+
+    .lesson-menu a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 9px;
+      align-items: center;
+
+      min-height: 52px;
+      padding: 11px 12px;
+
+      border: 1px solid transparent;
+      border-radius: 14px;
+
+      color: #627196;
+      font-size: 0.83rem;
+      line-height: 1.4;
+
+      transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .lesson-menu a::before {
+      color: rgba(66, 92, 153, 0.44);
+      font-family: "Italiana", serif;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .lesson-menu li:nth-child(1) a::before {
+      content: "01";
+    }
+
+    .lesson-menu li:nth-child(2) a::before {
+      content: "02";
+    }
+
+    .lesson-menu li:nth-child(3) a::before {
+      content: "03";
+    }
+
+    .lesson-menu li:nth-child(4) a::before {
+      content: "04";
+    }
+
+    .lesson-menu li:nth-child(5) a::before {
+      content: "05";
+    }
+
+    .lesson-menu li:nth-child(6) a::before {
+      content: "06";
+    }
+
+    .lesson-menu a:hover {
+      color: var(--navy);
+      border-color: rgba(102, 132, 196, 0.16);
+      background: rgba(224, 234, 255, 0.75);
+      transform: translateX(3px);
+    }
+
+    .lesson-menu a.active {
+      color: var(--navy);
+      font-weight: 700;
+
+      border-color: rgba(89, 117, 180, 0.12);
+
+      background:
+        linear-gradient(
+          100deg,
+          var(--lime),
+          #f3f7ca
+        );
+
+      box-shadow: 0 13px 25px rgba(73, 99, 155, 0.1);
+    }
+
+    /* ==================================================
+       MAIN
+    ================================================== */
+
+    main {
+      min-width: 0;
+    }
+
+    /* ==================================================
+       INTRO
+    ================================================== */
+
+    .intro-box {
+      position: relative;
+      overflow: hidden;
+
+      min-height: 310px;
+      padding: 42px;
+
+      border: 1px solid rgba(255, 255, 255, 0.66);
+      border-radius: 34px;
+
+      color: var(--white);
+
+      background:
+        radial-gradient(
+          circle at 85% 18%,
+          rgba(255, 255, 255, 0.25),
+          transparent 25%
+        ),
+        radial-gradient(
+          circle at 12% 85%,
+          rgba(213, 228, 255, 0.24),
+          transparent 27%
+        ),
+        linear-gradient(
+          135deg,
+          #6e8ac7 0%,
+          #8da8dd 48%,
+          #bed0f3 100%
+        );
+
+      box-shadow: 0 30px 70px rgba(51, 77, 134, 0.18);
+    }
+
+    .intro-box::before {
+      position: absolute;
+      inset: 0;
+
+      content: "";
+
+      pointer-events: none;
+
+      background:
+        repeating-linear-gradient(
+          120deg,
+          transparent 0 44px,
+          rgba(255, 255, 255, 0.04) 45px 46px
+        );
+    }
+
+    .intro-box::after {
+      position: absolute;
+      right: -65px;
+      bottom: -85px;
+
+      width: 250px;
+      height: 250px;
+
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 50%;
+
+      content: "";
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      margin-bottom: 17px;
+
+      color: var(--lime);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .badge::before {
+      width: 34px;
+      height: 1px;
+      content: "";
+      background: var(--lime);
+    }
+
+    h1,
+    h2 {
+      font-family: "Playfair Display", serif;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0 0 16px;
+
+      font-size: clamp(2.3rem, 5vw, 4.5rem);
+      font-weight: 500;
+      line-height: 1.02;
+    }
+
+    .intro-box p {
+      max-width: 790px;
+
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .pdf-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      min-height: 48px;
+      margin-top: 24px;
+      padding: 0 20px;
+
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      border-radius: 999px;
+
+      color: var(--navy);
+      font-weight: 700;
+
+      background: var(--white);
+
+      box-shadow: 0 14px 32px rgba(51, 76, 130, 0.16);
+
+      transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .pdf-button:hover {
+      background: var(--lime);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(51, 76, 130, 0.24);
+    }
+
+    /* ==================================================
+       CONTENT
+    ================================================== */
+
+    .content-box {
+      position: relative;
+
+      margin-top: 24px;
+      padding: 40px;
+
+      border: 1px solid rgba(90, 119, 183, 0.14);
+      border-radius: 32px;
+
+      background: rgba(255, 255, 255, 0.76);
+
+      box-shadow: 0 28px 60px rgba(56, 80, 133, 0.09);
+
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .content-box::before {
+      position: absolute;
+      top: 0;
+      left: 39px;
+
+      width: 105px;
+      height: 5px;
+
+      border-radius: 0 0 999px 999px;
+
+      content: "";
+
+      background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--lime)
+      );
+    }
+
+    .content-section {
+      padding: 24px 0;
+
+      border-bottom: 1px solid rgba(79, 105, 164, 0.12);
+    }
+
+    .content-section:first-child {
+      padding-top: 0;
+    }
+
+    .content-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .content-heading {
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 15px;
+      align-items: start;
+    }
+
+    .content-number {
+      color: rgba(81, 109, 173, 0.4);
+      font-family: "Italiana", serif;
+      font-size: 2.7rem;
+      line-height: 1;
+    }
+
+    h2 {
+      margin: 3px 0 13px;
+
+      color: var(--navy);
+      font-size: 1.55rem;
+      font-weight: 600;
+    }
+
+    .content-box p,
+    .content-box li {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    ul {
+      margin-top: 13px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    li::marker {
+      color: var(--blue);
+    }
+
+    .highlight {
+      position: relative;
+
+      margin-top: 27px;
+      padding: 23px 24px 23px 58px;
+
+      border: 1px solid rgba(112, 139, 198, 0.16);
+      border-radius: 20px;
+
+      color: #506181;
+      line-height: 1.75;
+
+      background:
+        linear-gradient(
+          120deg,
+          rgba(230, 240, 255, 0.92),
+          rgba(239, 246, 194, 0.58)
+        );
+    }
+
+    .highlight::before {
+      position: absolute;
+      top: 21px;
+      left: 22px;
+
+      content: "✦";
+
+      color: var(--blue);
+      font-size: 1.45rem;
+    }
+
+    .highlight strong {
+      color: var(--navy);
+    }
+
+    .next-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-height: 49px;
+      margin-top: 28px;
+      padding: 0 21px;
+
+      border: 1px solid rgba(58, 84, 145, 0.12);
+      border-radius: 999px;
+
+      color: var(--white);
+      font-weight: 700;
+
+      background:
+        linear-gradient(
+          90deg,
+          #5978bc,
+          #89a3d8
+        );
+
+      box-shadow: 0 14px 30px rgba(59, 85, 145, 0.16);
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .next-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px rgba(59, 85, 145, 0.24);
+    }
+
+    /* ==================================================
+       DECORATION
+    ================================================== */
+
+    .floating-star {
+      position: absolute;
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 4rem;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .star-one {
+      top: 26px;
+      right: 35px;
+    }
+
+    .star-two {
+      right: 155px;
+      bottom: 26px;
+
+      font-size: 2.2rem;
+      animation-delay: -2s;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(9deg);
+      }
+    }
+
+    /* ==================================================
+   BẢNG ĐÁNH GIÁ NGUỒN HỌC THUẬT
+================================================== */
+
+.source-section {
+  margin-top: 28px;
+  padding: 34px;
+
+  border: 1px solid rgba(90, 119, 183, 0.15);
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.78);
+
+  box-shadow: 0 24px 55px rgba(56, 80, 133, 0.08);
+}
+
+.source-number {
+  color: rgba(82, 109, 171, 0.35);
+  font-family: "Italiana", serif;
+  font-size: 3.8rem;
+  line-height: 1;
+}
+
+.source-title {
+  margin: 8px 0 10px;
+
+  color: var(--navy);
+  font-family: "Playfair Display", serif;
+  font-size: 1.65rem;
+  line-height: 1.35;
+}
+
+.source-reference {
+  margin-bottom: 22px;
+
+  color: var(--muted);
+  font-size: 0.91rem;
+  line-height: 1.7;
+}
+
+.source-reference a {
+  color: #5879bd;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 1px solid rgba(73, 101, 162, 0.18);
+  border-radius: 18px;
+}
+
+.evaluation-table {
+  width: 100%;
+  min-width: 760px;
+
+  border-collapse: collapse;
+
+  color: #556587;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.evaluation-table th,
+.evaluation-table td {
+  padding: 19px 20px;
+
+  border-right: 1px solid rgba(73, 101, 162, 0.15);
+  border-bottom: 1px solid rgba(73, 101, 162, 0.15);
+
+  vertical-align: top;
+  text-align: left;
+  line-height: 1.75;
+}
+
+.evaluation-table th:last-child,
+.evaluation-table td:last-child {
+  border-right: none;
+}
+
+.evaluation-table tr:last-child td {
+  border-bottom: none;
+}
+
+.evaluation-table thead th {
+  color: var(--navy);
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(205, 221, 251, 0.9),
+      rgba(234, 241, 255, 0.92)
+    );
+}
+
+.evaluation-table th:first-child,
+.evaluation-table td:first-child {
+  width: 225px;
+}
+
+.criterion {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.evaluation-table ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.evaluation-table li {
+  margin-bottom: 5px;
+}
+
+.conclusion {
+  display: block;
+
+  margin-top: 9px;
+  padding: 10px 12px;
+
+  border-left: 3px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+
+  color: var(--navy);
+  font-weight: 600;
+
+  background: rgba(218, 231, 255, 0.55);
+}
+
+.source-summary {
+  margin-top: 18px;
+  padding: 16px 18px;
+
+  border: 1px solid rgba(104, 132, 192, 0.14);
+  border-radius: 15px;
+
+  color: #566685;
+  line-height: 1.7;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(228, 237, 255, 0.88),
+      rgba(239, 246, 194, 0.52)
+    );
+}
+
+.source-summary strong {
+  color: var(--navy);
+}
+
+@media (max-width: 600px) {
+  .source-section {
+    padding: 23px;
+  }
+
+  .source-number {
+    font-size: 3rem;
+  }
+
+  .source-title {
+    font-size: 1.35rem;
+  }
+
+  .evaluation-table th,
+  .evaluation-table td {
+    padding: 15px;
+    font-size: 0.88rem;
+  }
+}
+    /* ==================================================
+       RESPONSIVE
+    ================================================== */
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .lesson-menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        min-height: 68px;
+        padding: 0 4%;
+      }
+
+      .brand {
+        font-size: 1.25rem;
+      }
+
+      .back-link {
+        padding: 8px 11px;
+        font-size: 0.75rem;
+      }
+
+      .layout {
+        width: min(100% - 24px, 1320px);
+        margin-top: 20px;
+      }
+
+      .lesson-menu {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-box,
+      .content-box {
+        padding: 26px;
+      }
+
+      .intro-box {
+        min-height: auto;
+      }
+
+      .content-heading {
+        grid-template-columns: 42px 1fr;
+      }
+
+      .content-number {
+        font-size: 2.1rem;
+      }
+
+      .highlight {
+        padding-left: 22px;
+      }
+
+      .highlight::before {
+        position: static;
+        display: block;
+        margin-bottom: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">Trúc Linh.</div>
+
+    <a class="back-link" href="index.html">
+      ← Quay về Portfolio
+    </a>
+  </header>
+
+  <div class="layout">
+
+    <aside>
+      <p class="aside-title">
+        Danh sách bài thực hành
+      </p>
+
+      <ul class="lesson-menu">
+        <li>
+          <a href="bai1.html">
+            Quản lý tệp &amp; thư mục
+          </a>
+        </li>
+
+        <li>
+          <a class="active" href="bai2.html">
+            Đánh giá học thuật
+          </a>
+        </li>
+
+        <li>
+          <a href="bai3.html">
+            Viết prompt hiệu quả
+          </a>
+        </li>
+
+        <li>
+          <a href="bai4.html">
+            Hợp tác trực tuyến
+          </a>
+        </li>
+
+        <li>
+          <a href="bai5.html">
+            Sáng tạo nội dung với AI
+          </a>
+        </li>
+
+        <li>
+          <a href="bai6.html">
+            Sử dụng AI có trách nhiệm
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <section class="intro-box">
+        <span class="floating-star star-one">✦</span>
+        <span class="floating-star star-two">✧</span>
+
+        <div class="intro-content">
+          <span class="badge">
+            Báo cáo thực hành · Chủ đề 2
+          </span>
+
+          <h1>
+            Tìm kiếm và đánh giá thông tin học thuật
+          </h1>
+
+          <p>
+            Bài thực hành giúp mình Thực hành tìm kiếm, chọn lọc và kiểm chứng nguồn phục vụ cho bài viết học thuật
+          </p>
+
+          <a
+            class="pdf-button"
+            href="./pdf/bai2-tim-kiem-va-danh-gia-thong-tin-hoc-thuat.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            ↓ Xem báo cáo PDF
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================================================
+     NGUỒN 1
+================================================== -->
+
+<section class="source-section">
+  <div class="source-number">01</div>
+
+  <h2 class="source-title">
+    AI Tools in Society: Impacts on Cognitive Offloading
+    and the Future of Critical Thinking
+  </h2>
+
+  <p class="source-reference">
+    Gerlich, M. (2025). <em>Societies, 15</em>(1), 6.
+    <br />
+
+    <a
+      href="https://doi.org/10.3390/soc15010006"
+      target="_blank"
+      rel="noopener"
+    >
+      Xem nguồn nghiên cứu
+    </a>
+  </p>
+
+  <div class="table-wrapper">
+    <table class="evaluation-table">
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Đánh giá</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td class="criterion">Tác giả<br />(Author)</td>
+
+          <td>
+            Michael Gerlich làm việc tại SBS Swiss Business School,
+            Thụy Sĩ. Ông nghiên cứu về AI, hành vi người dùng và tác
+            động của công nghệ đối với nhận thức.
+
+            <ul>
+              <li>
+                Là học giả thuộc một tổ chức giáo dục đại học và có
+                nền tảng nghiên cứu học thuật.
+              </li>
+
+              <li>
+                Có chuyên môn phù hợp với lĩnh vực AI và xã hội.
+              </li>
+            </ul>
+
+            <span class="conclusion">
+              Tác giả có chuyên môn và vị trí học thuật nên nguồn có
+              độ tin cậy khá cao.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Cơ quan xuất bản<br />(Publisher)
+          </td>
+
+          <td>
+            Bài báo được xuất bản trên tạp chí
+            <em>Societies</em>, thuộc nhà xuất bản học thuật MDPI.
+
+            <ul>
+              <li>Đây là tạp chí khoa học có bình duyệt.</li>
+              <li>
+                Nghiên cứu được chuyên gia đánh giá trước khi xuất bản.
+              </li>
+            </ul>
+
+            <span class="conclusion">
+              Cơ quan xuất bản có độ tin cậy cao.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Phương pháp nghiên cứu<br />
+            (Research Methodology)
+          </td>
+
+          <td>
+            Nghiên cứu sử dụng phương pháp hỗn hợp, kết hợp khảo sát
+            và phỏng vấn.
+
+            <ul>
+              <li>Dữ liệu định lượng từ số liệu thống kê.</li>
+              <li>Dữ liệu định tính từ ý kiến người tham gia.</li>
+            </ul>
+
+            <span class="conclusion">
+              Phương pháp nghiên cứu rõ ràng, mẫu nghiên cứu lớn và có
+              độ tin cậy khá cao.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Trích dẫn và cơ sở lý thuyết<br />
+            (Citations)
+          </td>
+
+          <td>
+            Bài viết tham khảo nhiều nguồn liên quan đến AI, nhận thức
+            và tư duy phản biện.
+
+            <span class="conclusion">
+              Hệ thống trích dẫn rõ ràng và dựa trên các nghiên cứu
+              trước đó.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Tính cập nhật<br />(Currency)
+          </td>
+
+          <td>
+            Nghiên cứu được đăng ngày 03/01/2025.
+
+            <span class="conclusion">
+              Đây là nguồn mới, phản ánh các thảo luận hiện tại về
+              tác động của AI đối với tư duy phản biện.
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================================================
+     NGUỒN 2
+================================================== -->
+
+<section class="source-section">
+  <div class="source-number">02</div>
+
+  <h2 class="source-title">
+    Your Brain on ChatGPT: Accumulation of Cognitive Debt
+    when Using an AI Assistant for Essay Writing Task
+  </h2>
+
+  <p class="source-reference">
+    Kosmyna, N., Hauptmann, E., Yuan, Y., Situ, J., Liao, X.,
+    Beresnitzky, A., Braunstein, I., &amp; Maes, P. (2025).
+    <br />
+
+    <a
+      href="https://arxiv.org/abs/2506.08872"
+      target="_blank"
+      rel="noopener"
+    >
+      Xem nguồn nghiên cứu
+    </a>
+  </p>
+
+  <div class="table-wrapper">
+    <table class="evaluation-table">
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Đánh giá</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td class="criterion">Tác giả<br />(Author)</td>
+
+          <td>
+            Nghiên cứu được thực hiện bởi tám tác giả, bao gồm
+            Nataliya Kosmyna và Pattie Maes, những nhà nghiên cứu
+            trong lĩnh vực AI, khoa học thần kinh và tương tác
+            người – máy.
+
+            <ul>
+              <li>
+                Các tác giả có liên hệ với Viện Công nghệ
+                Massachusetts (MIT).
+              </li>
+
+              <li>
+                Có nền tảng học thuật tại các tổ chức nghiên cứu
+                công nghệ.
+              </li>
+            </ul>
+
+            <span class="conclusion">
+              Độ tin cậy của nhóm tác giả khá cao.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Cơ quan xuất bản<br />(Publisher)
+          </td>
+
+          <td>
+            Nghiên cứu được đăng trên arXiv, một kho lưu trữ học thuật
+            mở dành cho nghiên cứu khoa học và công nghệ.
+
+            <span class="conclusion">
+              Đây là nguồn học thuật được sử dụng phổ biến trong
+              nghiên cứu AI, nhưng bản đăng trên arXiv chưa đồng nghĩa
+              với việc đã trải qua bình duyệt chính thức.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Phương pháp nghiên cứu<br />
+            (Research Methodology)
+          </td>
+
+          <td>
+            Nghiên cứu sử dụng phương pháp thực nghiệm kết hợp phân
+            tích thần kinh học.
+
+            <span class="conclusion">
+              Phương pháp đa dạng và tương đối chi tiết, góp phần tăng
+              độ tin cậy của kết quả.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Trích dẫn và cơ sở lý thuyết<br />
+            (Citations)
+          </td>
+
+          <td>
+            Hệ thống trích dẫn khá đầy đủ và dựa trên nhiều nguồn
+            học thuật.
+
+            <span class="conclusion">
+              Cơ sở lý thuyết làm tăng tính thuyết phục của nghiên cứu.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Tính cập nhật<br />(Currency)
+          </td>
+
+          <td>
+            Nghiên cứu được công bố vào tháng 6 năm 2025.
+
+            <span class="conclusion">
+              Đây là nguồn rất mới, phù hợp với các thảo luận hiện nay
+              về tác động của AI.
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================================================
+     NGUỒN 3
+================================================== -->
+
+<section class="source-section">
+  <div class="source-number">03</div>
+
+  <h2 class="source-title">
+    Blended Learning in English Teaching and Learning:
+    A Review of the Current Literature
+  </h2>
+
+  <p class="source-reference">
+    Albiladi, W. S., &amp; Alshareef, K. K. (2019).
+    <em>Journal of Language Teaching and Research, 10</em>,
+    232–238.
+    <br />
+
+    <a
+      href="https://doi.org/10.17507/jltr.1002.03"
+      target="_blank"
+      rel="noopener"
+    >
+      Xem nguồn nghiên cứu
+    </a>
+  </p>
+
+  <div class="table-wrapper">
+    <table class="evaluation-table">
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Đánh giá</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td class="criterion">Tác giả<br />(Author)</td>
+
+          <td>
+            Waheeb Albiladi là nhà nghiên cứu trong lĩnh vực TESOL và
+            giáo dục ngôn ngữ. Các công trình của ông tập trung vào
+            phương pháp giảng dạy tiếng Anh và ứng dụng công nghệ
+            trong học tập.
+
+            <span class="conclusion">
+              Tác giả có chuyên môn phù hợp với chủ đề nghiên cứu.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Cơ quan xuất bản<br />(Publisher)
+          </td>
+
+          <td>
+            Bài báo được đăng trên một tạp chí học thuật về ngôn ngữ
+            và giáo dục.
+
+            <span class="conclusion">
+              Nguồn có độ tin cậy khá cao về mặt học thuật.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Phương pháp nghiên cứu<br />
+            (Research Methodology)
+          </td>
+
+          <td>
+            Đây là nghiên cứu tổng quan tài liệu, không phải nghiên cứu
+            thực nghiệm.
+
+            <ul>
+              <li>Tổng hợp nhiều nghiên cứu trước đó.</li>
+              <li>Phân tích các xu hướng và kết quả nghiên cứu.</li>
+            </ul>
+
+            <span class="conclusion">
+              Không tạo dữ liệu mới nhưng vẫn có giá trị học thuật cao.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Trích dẫn và cơ sở lý thuyết<br />
+            (Citations)
+          </td>
+
+          <td>
+            Bài báo sử dụng nhiều tài liệu tham khảo về blended
+            learning, công nghệ giáo dục và giảng dạy ngôn ngữ.
+
+            <span class="conclusion">
+              Hệ thống tài liệu đa dạng giúp tăng tính khoa học.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Tính cập nhật<br />(Currency)
+          </td>
+
+          <td>
+            Bài báo được xuất bản năm 2019.
+
+            <span class="conclusion">
+              Nguồn vẫn có giá trị nhưng nên kết hợp thêm nghiên cứu
+              mới từ giai đoạn 2022–2025.
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================================================
+     NGUỒN 4
+================================================== -->
+
+<section class="source-section">
+  <div class="source-number">04</div>
+
+  <h2 class="source-title">
+    The Effectiveness of English Learning Media through
+    Google Classroom in Higher Education
+  </h2>
+
+  <p class="source-reference">
+    Syakur, A., Sugirin, &amp; Widiarni. (2020).
+    <em>Britain International of Linguistics, Arts and Education
+    Journal, 2</em>(1).
+    <br />
+
+    <a
+      href="https://doi.org/10.33258/biolae.v2i1.218"
+      target="_blank"
+      rel="noopener"
+    >
+      Xem nguồn nghiên cứu
+    </a>
+  </p>
+
+  <div class="table-wrapper">
+    <table class="evaluation-table">
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Đánh giá</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td class="criterion">Tác giả<br />(Author)</td>
+
+          <td>
+            Bài báo được viết bởi Abd. Syakur, Sugirin và Widiarni,
+            những giảng viên và nhà nghiên cứu giáo dục tiếng Anh tại
+            các trường đại học ở Indonesia.
+
+            <span class="conclusion">
+              Nhóm tác giả có chuyên môn phù hợp với chủ đề nghiên cứu.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Cơ quan xuất bản<br />(Publisher)
+          </td>
+
+          <td>
+            Bài báo được xuất bản trong BIoLAE Journal, một tạp chí
+            học thuật về ngôn ngữ, nghệ thuật và giáo dục.
+
+            <span class="conclusion">
+              Nguồn có tính học thuật nhưng mức độ uy tín ở mức khá.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Phương pháp nghiên cứu<br />
+            (Research Methodology)
+          </td>
+
+          <td>
+            Nghiên cứu sử dụng phương pháp định lượng kết hợp khảo sát
+            và áp dụng hai chu kỳ học tập để so sánh hiệu quả của
+            Google Classroom.
+
+            <span class="conclusion">
+              Thiết kế nghiên cứu rõ ràng và có dữ liệu thực nghiệm.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Trích dẫn và cơ sở lý thuyết<br />
+            (Citations)
+          </td>
+
+          <td>
+            Nguồn tham khảo bao gồm bài báo học thuật, sách chuyên
+            ngành và nghiên cứu giáo dục quốc tế.
+
+            <span class="conclusion">
+              Danh mục trích dẫn tương đối đầy đủ và có tính học thuật.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Tính cập nhật<br />(Currency)
+          </td>
+
+          <td>
+            Bài báo được xuất bản năm 2020.
+
+            <span class="conclusion">
+              Không phải nguồn mới nhất nhưng vẫn còn giá trị tham khảo
+              trong nghiên cứu về công nghệ giáo dục.
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================================================
+     NGUỒN 5
+================================================== -->
+
+<section class="source-section">
+  <div class="source-number">05</div>
+
+  <h2 class="source-title">
+    On the Advantages of Computer Multimedia-Aided
+    English Teaching
+  </h2>
+
+  <p class="source-reference">
+    Guan, N., Song, J., &amp; Li, D. (2018).
+    <em>Procedia Computer Science</em>.
+    <br />
+
+    <a
+      href="https://doi.org/10.1016/j.procs.2018.04.317"
+      target="_blank"
+      rel="noopener"
+    >
+      Xem nguồn nghiên cứu
+    </a>
+  </p>
+
+  <div class="table-wrapper">
+    <table class="evaluation-table">
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Đánh giá</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td class="criterion">Tác giả<br />(Author)</td>
+
+          <td>
+            Nan Guan, Jianxi Song và Dongmei Li đến từ Đại học Beihua,
+            Trung Quốc. Các tác giả có nền tảng trong giảng dạy tiếng
+            Anh và công nghệ giáo dục.
+
+            <span class="conclusion">
+              Nhóm tác giả có chuyên môn phù hợp.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Cơ quan xuất bản<br />(Publisher)
+          </td>
+
+          <td>
+            Bài báo được Elsevier xuất bản trong kỷ yếu
+            <em>Procedia Computer Science</em>.
+
+            <ul>
+              <li>Elsevier là nhà xuất bản học thuật uy tín.</li>
+              <li>
+                Tuy nhiên, đây là kỷ yếu hội thảo nên quy trình đánh giá
+                có thể không nghiêm ngặt như tạp chí chuyên ngành.
+              </li>
+            </ul>
+
+            <span class="conclusion">
+              Nguồn có độ uy tín khá cao nhưng chưa phải nguồn hàng đầu.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Phương pháp nghiên cứu<br />
+            (Research Methodology)
+          </td>
+
+          <td>
+            Bài báo chủ yếu sử dụng phương pháp phân tích lý thuyết
+            và mô tả, kèm theo các ví dụ minh họa trong lớp học.
+
+            <span class="conclusion">
+              Việc thiếu khảo sát hoặc thử nghiệm làm giảm độ mạnh của
+              lập luận.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Trích dẫn và cơ sở lý thuyết<br />
+            (Citations)
+          </td>
+
+          <td>
+            Bài báo trích dẫn các nghiên cứu về ứng dụng công nghệ đa
+            phương tiện trong giảng dạy và cung cấp nền tảng lý thuyết
+            cho phương pháp này.
+
+            <span class="conclusion">
+              Phần trích dẫn có chiều sâu và hỗ trợ tốt cho lập luận.
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="criterion">
+            Tính cập nhật<br />(Currency)
+          </td>
+
+          <td>
+            Bài báo được công bố năm 2018.
+
+            <span class="conclusion">
+              Nguồn còn giá trị tham khảo nhưng chưa phản ánh đầy đủ
+              các xu hướng AI và học trực tuyến mới nhất.
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="source-summary">
+    <strong>Kết luận chung:</strong>
+    Các nguồn đều có giá trị học thuật, nhưng mức độ tin cậy khác nhau.
+    Nguồn của Gerlich có ưu điểm về bình duyệt và phương pháp hỗn hợp;
+    nghiên cứu của Kosmyna và cộng sự rất mới nhưng bản arXiv cần được
+    sử dụng thận trọng; các nguồn từ 2018–2020 vẫn hữu ích nhưng nên
+    được kết hợp với nghiên cứu gần đây hơn.
+  </div>
+</section>

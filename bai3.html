@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Bài 3 | Viết Prompt hiệu quả</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --navy: #173360;
+      --blue: #7895cf;
+      --blue-medium: #9eb5e4;
+      --blue-light: #dce8ff;
+      --blue-pale: #f2f6ff;
+      --cream: #f8f6ee;
+      --lime: #e7f29d;
+      --white: #ffffff;
+
+      --text: #203763;
+      --muted: #607096;
+      --line: rgba(71, 99, 160, 0.16);
+      --glass: rgba(255, 255, 255, 0.72);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+
+      background:
+        radial-gradient(
+          circle at 10% 12%,
+          rgba(255, 255, 255, 0.95),
+          transparent 22%
+        ),
+        radial-gradient(
+          circle at 88% 82%,
+          rgba(202, 216, 249, 0.55),
+          transparent 30%
+        ),
+        linear-gradient(
+          145deg,
+          #eef4ff 0%,
+          #f8f9ff 55%,
+          #e1ebff 100%
+        );
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==================================================
+       HEADER
+    ================================================== */
+
+    header {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      min-height: 76px;
+      padding: 0 6%;
+
+      border-bottom: 1px solid rgba(255, 255, 255, 0.62);
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(93, 121, 181, 0.92),
+          rgba(145, 169, 217, 0.88)
+        );
+
+      box-shadow: 0 12px 34px rgba(52, 78, 133, 0.12);
+
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      color: var(--white);
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      padding: 10px 15px;
+
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+
+      background: rgba(255, 255, 255, 0.1);
+
+      transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: var(--navy);
+      background: var(--lime);
+      border-color: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    /* ==================================================
+       LAYOUT
+    ================================================== */
+
+    .layout {
+      width: min(1380px, calc(100% - 48px));
+      margin: 34px auto 80px;
+
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    /* ==================================================
+       SIDEBAR
+    ================================================== */
+
+    aside {
+      position: sticky;
+      top: 108px;
+      height: fit-content;
+
+      padding: 23px 17px;
+
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 26px;
+
+      background:
+        linear-gradient(
+          150deg,
+          rgba(255, 255, 255, 0.84),
+          rgba(218, 230, 255, 0.7)
+        );
+
+      box-shadow:
+        0 24px 55px rgba(56, 82, 139, 0.11),
+        inset 0 0 30px rgba(255, 255, 255, 0.3);
+
+      backdrop-filter: blur(15px);
+    }
+
+    .aside-title {
+      margin: 0 0 17px 9px;
+
+      color: var(--blue);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .lesson-menu {
+      display: grid;
+      gap: 8px;
+
+      list-style: none;
+    }
+
+    .lesson-menu a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 9px;
+      align-items: center;
+
+      min-height: 52px;
+      padding: 11px 12px;
+
+      border: 1px solid transparent;
+      border-radius: 14px;
+
+      color: #627196;
+      font-size: 0.83rem;
+      line-height: 1.4;
+
+      transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .lesson-menu a::before {
+      color: rgba(66, 92, 153, 0.44);
+      font-family: "Italiana", serif;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .lesson-menu li:nth-child(1) a::before {
+      content: "01";
+    }
+
+    .lesson-menu li:nth-child(2) a::before {
+      content: "02";
+    }
+
+    .lesson-menu li:nth-child(3) a::before {
+      content: "03";
+    }
+
+    .lesson-menu li:nth-child(4) a::before {
+      content: "04";
+    }
+
+    .lesson-menu li:nth-child(5) a::before {
+      content: "05";
+    }
+
+    .lesson-menu li:nth-child(6) a::before {
+      content: "06";
+    }
+
+    .lesson-menu a:hover {
+      color: var(--navy);
+      background: rgba(224, 234, 255, 0.78);
+      transform: translateX(3px);
+    }
+
+    .lesson-menu a.active {
+      color: var(--navy);
+      font-weight: 700;
+
+      background:
+        linear-gradient(
+          100deg,
+          var(--lime),
+          #f3f7ca
+        );
+
+      box-shadow: 0 13px 25px rgba(73, 99, 155, 0.1);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    /* ==================================================
+       INTRO
+    ================================================== */
+
+    .intro-box {
+      position: relative;
+      overflow: hidden;
+
+      min-height: 340px;
+      padding: 44px;
+
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      border-radius: 34px;
+
+      color: var(--white);
+
+      background:
+        radial-gradient(
+          circle at 85% 18%,
+          rgba(255, 255, 255, 0.26),
+          transparent 25%
+        ),
+        radial-gradient(
+          circle at 12% 85%,
+          rgba(213, 228, 255, 0.24),
+          transparent 27%
+        ),
+        linear-gradient(
+          135deg,
+          #6e8ac7 0%,
+          #8da8dd 48%,
+          #bed0f3 100%
+        );
+
+      box-shadow: 0 30px 70px rgba(51, 77, 134, 0.18);
+    }
+
+    .intro-box::before {
+      position: absolute;
+      inset: 0;
+
+      content: "";
+
+      background:
+        repeating-linear-gradient(
+          120deg,
+          transparent 0 44px,
+          rgba(255, 255, 255, 0.04) 45px 46px
+        );
+    }
+
+    .intro-box::after {
+      position: absolute;
+      right: -70px;
+      bottom: -95px;
+
+      width: 280px;
+      height: 280px;
+
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 50%;
+
+      content: "";
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      margin-bottom: 17px;
+
+      color: var(--lime);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .badge::before {
+      width: 34px;
+      height: 1px;
+      content: "";
+      background: var(--lime);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Playfair Display", serif;
+    }
+
+    h1 {
+      max-width: 950px;
+      margin-bottom: 17px;
+
+      font-size: clamp(2.4rem, 5vw, 4.7rem);
+      font-weight: 500;
+      line-height: 1.02;
+    }
+
+    .intro-box p {
+      max-width: 800px;
+
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.85;
+    }
+
+    .pdf-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      min-height: 48px;
+      margin-top: 24px;
+      padding: 0 20px;
+
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      border-radius: 999px;
+
+      color: var(--navy);
+      font-weight: 700;
+
+      background: var(--white);
+
+      box-shadow: 0 14px 32px rgba(51, 76, 130, 0.16);
+
+      transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+    }
+
+    .pdf-button:hover {
+      background: var(--lime);
+      transform: translateY(-4px);
+    }
+
+    .floating-star {
+      position: absolute;
+      z-index: 1;
+
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 4rem;
+
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .star-one {
+      top: 28px;
+      right: 40px;
+    }
+
+    .star-two {
+      right: 175px;
+      bottom: 30px;
+
+      font-size: 2.3rem;
+      animation-delay: -2s;
+    }
+
+    /* ==================================================
+       SECTION CHUNG
+    ================================================== */
+
+    .content-section {
+      position: relative;
+
+      margin-top: 25px;
+      padding: 38px;
+
+      border: 1px solid rgba(90, 119, 183, 0.14);
+      border-radius: 32px;
+
+      background: rgba(255, 255, 255, 0.78);
+
+      box-shadow: 0 27px 60px rgba(56, 80, 133, 0.09);
+
+      backdrop-filter: blur(12px);
+    }
+
+    .section-top {
+      display: grid;
+      grid-template-columns: 75px 1fr;
+      gap: 17px;
+      align-items: start;
+
+      margin-bottom: 28px;
+    }
+
+    .section-number {
+      color: rgba(81, 109, 173, 0.35);
+      font-family: "Italiana", serif;
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .section-label {
+      margin-bottom: 8px;
+
+      color: var(--blue);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: clamp(1.9rem, 3.5vw, 3rem);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .section-description {
+      margin-top: 12px;
+
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ==================================================
+       PROMPT CARDS
+    ================================================== */
+
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .prompt-card {
+      position: relative;
+      overflow: hidden;
+
+      min-height: 310px;
+      padding: 27px;
+
+      border: 1px solid rgba(91, 120, 183, 0.15);
+      border-radius: 24px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(244, 248, 255, 0.98),
+          rgba(222, 233, 255, 0.78)
+        );
+
+      transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .prompt-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 45px rgba(54, 79, 136, 0.13);
+    }
+
+    .prompt-card.basic {
+      border-top: 5px solid #a7b9df;
+    }
+
+    .prompt-card.improved {
+      border-top: 5px solid #809bd7;
+    }
+
+    .prompt-card.advanced {
+      border-top: 5px solid var(--lime);
+    }
+
+    .prompt-level {
+      display: inline-block;
+
+      margin-bottom: 18px;
+      padding: 7px 12px;
+
+      border-radius: 999px;
+
+      color: var(--navy);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+
+      background: rgba(255, 255, 255, 0.74);
+    }
+
+    .prompt-card h3 {
+      margin-bottom: 15px;
+
+      color: var(--navy);
+      font-size: 1.45rem;
+    }
+
+    .prompt-text {
+      color: #506181;
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    .prompt-text ol {
+      margin-top: 12px;
+      padding-left: 20px;
+    }
+
+    .prompt-text li {
+      margin-bottom: 7px;
+    }
+
+    .prompt-tag {
+      display: inline-flex;
+
+      margin-top: 20px;
+      padding: 7px 11px;
+
+      border-radius: 10px;
+
+      color: #526486;
+      font-size: 0.72rem;
+      font-weight: 700;
+
+      background: rgba(122, 151, 207, 0.12);
+    }
+
+    /* ==================================================
+       TABLE
+    ================================================== */
+
+    .table-wrapper {
+      width: 100%;
+      margin-top: 25px;
+      overflow-x: auto;
+
+      border: 1px solid rgba(78, 105, 166, 0.16);
+      border-radius: 20px;
+    }
+
+    .comparison-table {
+      width: 100%;
+      min-width: 900px;
+
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 18px;
+
+      border-right: 1px solid rgba(78, 105, 166, 0.14);
+      border-bottom: 1px solid rgba(78, 105, 166, 0.14);
+
+      vertical-align: top;
+      text-align: left;
+      line-height: 1.7;
+    }
+
+    .comparison-table th:last-child,
+    .comparison-table td:last-child {
+      border-right: none;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comparison-table thead th {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 1rem;
+
+      background:
+        linear-gradient(
+          120deg,
+          rgba(202, 218, 250, 0.92),
+          rgba(235, 242, 255, 0.94)
+        );
+    }
+
+    .comparison-table th:first-child,
+    .comparison-table td:first-child {
+      width: 180px;
+
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .rating-good {
+      color: #4969a6;
+      font-weight: 700;
+    }
+
+    .rating-best {
+      color: #4f6d31;
+      font-weight: 700;
+    }
+
+    /* ==================================================
+       ANALYSIS CARDS
+    ================================================== */
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .analysis-card {
+      padding: 27px;
+
+      border: 1px solid rgba(84, 113, 176, 0.14);
+      border-radius: 24px;
+
+      background: rgba(244, 248, 255, 0.86);
+    }
+
+    .analysis-card:nth-child(3) {
+      background:
+        linear-gradient(
+          145deg,
+          rgba(232, 241, 255, 0.95),
+          rgba(239, 246, 194, 0.65)
+        );
+    }
+
+    .analysis-index {
+      color: rgba(80, 108, 169, 0.35);
+      font-family: "Italiana", serif;
+      font-size: 3.5rem;
+      line-height: 1;
+    }
+
+    .analysis-card h3 {
+      margin: 10px 0 15px;
+
+      color: var(--navy);
+      font-size: 1.42rem;
+    }
+
+    .analysis-card p,
+    .analysis-card li {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .analysis-card ul {
+      margin-top: 12px;
+      padding-left: 20px;
+    }
+
+    .analysis-card li {
+      margin-bottom: 9px;
+    }
+
+    /* ==================================================
+       CREATE FRAMEWORK
+    ================================================== */
+
+    .create-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .create-card {
+      display: grid;
+      grid-template-columns: 65px 1fr;
+      gap: 18px;
+
+      padding: 23px;
+
+      border: 1px solid rgba(86, 114, 176, 0.14);
+      border-radius: 21px;
+
+      background:
+        linear-gradient(
+          130deg,
+          rgba(244, 248, 255, 0.95),
+          rgba(225, 235, 255, 0.74)
+        );
+    }
+
+    .create-letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 58px;
+      height: 58px;
+
+      border-radius: 50%;
+
+      color: var(--navy);
+      font-family: "Italiana", serif;
+      font-size: 2rem;
+
+      background: var(--lime);
+    }
+
+    .create-card h3 {
+      margin-bottom: 8px;
+
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+
+    .create-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .create-example {
+      display: block;
+
+      margin-top: 11px;
+      padding: 10px 12px;
+
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+
+      color: #4d5f81;
+      font-size: 0.88rem;
+      font-style: italic;
+
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ==================================================
+       GOLDEN TIPS
+    ================================================== */
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tip-card {
+      position: relative;
+
+      min-height: 210px;
+      padding: 27px 27px 27px 80px;
+
+      border: 1px solid rgba(86, 114, 176, 0.14);
+      border-radius: 23px;
+
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .tip-number {
+      position: absolute;
+      top: 25px;
+      left: 25px;
+
+      color: rgba(80, 108, 169, 0.35);
+      font-family: "Italiana", serif;
+      font-size: 2.6rem;
+    }
+
+    .tip-card h3 {
+      margin-bottom: 11px;
+
+      color: var(--navy);
+      font-size: 1.3rem;
+    }
+
+    .tip-card p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ==================================================
+       KẾT LUẬN
+    ================================================== */
+
+    .final-box {
+      position: relative;
+      overflow: hidden;
+
+      margin-top: 25px;
+      padding: 40px;
+
+      border-radius: 30px;
+
+      color: var(--white);
+
+      background:
+        radial-gradient(
+          circle at 85% 25%,
+          rgba(255, 255, 255, 0.18),
+          transparent 27%
+        ),
+        linear-gradient(
+          135deg,
+          #365184,
+          #7694cf
+        );
+
+      box-shadow: 0 28px 60px rgba(50, 75, 130, 0.17);
+    }
+
+    .final-box::after {
+      position: absolute;
+      right: -50px;
+      bottom: -75px;
+
+      width: 230px;
+      height: 230px;
+
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+
+      content: "";
+    }
+
+    .final-box h2 {
+      position: relative;
+      z-index: 2;
+
+      margin-bottom: 15px;
+
+      font-size: clamp(1.9rem, 3.4vw, 3rem);
+    }
+
+    .final-box p {
+      position: relative;
+      z-index: 2;
+
+      max-width: 850px;
+
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.8;
+    }
+
+    .navigation-buttons {
+      position: relative;
+      z-index: 2;
+
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+
+      margin-top: 27px;
+    }
+
+    .navigation-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-height: 48px;
+      padding: 0 19px;
+
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      border-radius: 999px;
+
+      color: var(--white);
+      font-weight: 700;
+
+      background: rgba(255, 255, 255, 0.1);
+
+      transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    .navigation-button:hover {
+      color: var(--navy);
+      background: var(--lime);
+      border-color: var(--lime);
+      transform: translateY(-3px);
+    }
+
+    /* ==================================================
+       ANIMATION
+    ================================================== */
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(9deg);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================================================
+       RESPONSIVE
+    ================================================== */
+
+    @media (max-width: 1100px) {
+      .prompt-grid,
+      .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .create-grid,
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .lesson-menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        min-height: 68px;
+        padding: 0 4%;
+      }
+
+      .brand {
+        font-size: 1.25rem;
+      }
+
+      .back-link {
+        padding: 8px 11px;
+        font-size: 0.75rem;
+      }
+
+      .layout {
+        width: min(100% - 24px, 1380px);
+        margin-top: 20px;
+      }
+
+      .lesson-menu {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-box,
+      .content-section,
+      .final-box {
+        padding: 26px;
+      }
+
+      .intro-box {
+        min-height: auto;
+      }
+
+      .section-top {
+        grid-template-columns: 1fr;
+      }
+
+      .section-number {
+        font-size: 3rem;
+      }
+
+      .prompt-card,
+      .analysis-card {
+        min-height: auto;
+      }
+
+      .create-card {
+        grid-template-columns: 52px 1fr;
+        padding: 19px;
+      }
+
+      .create-letter {
+        width: 48px;
+        height: 48px;
+        font-size: 1.6rem;
+      }
+
+      .tip-card {
+        padding: 70px 22px 23px;
+      }
+
+      .tip-number {
+        top: 18px;
+        left: 22px;
+      }
+
+      .navigation-buttons {
+        flex-direction: column;
+      }
+
+      .navigation-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">Trúc Linh.</div>
+
+    <a class="back-link" href="index.html">
+      ← Quay về Portfolio
+    </a>
+  </header>
+
+  <div class="layout">
+
+    <!-- ==================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside>
+      <p class="aside-title">
+        Danh sách bài thực hành
+      </p>
+
+      <ul class="lesson-menu">
+        <li>
+          <a href="bai1.html">
+            Quản lý tệp &amp; thư mục
+          </a>
+        </li>
+
+        <li>
+          <a href="bai2.html">
+            Đánh giá học thuật
+          </a>
+        </li>
+
+        <li>
+          <a class="active" href="bai3.html">
+            Viết prompt hiệu quả
+          </a>
+        </li>
+
+        <li>
+          <a href="bai4.html">
+            Hợp tác trực tuyến
+          </a>
+        </li>
+
+        <li>
+          <a href="bai5.html">
+            Sáng tạo nội dung với AI
+          </a>
+        </li>
+
+        <li>
+          <a href="bai6.html">
+            Sử dụng AI có trách nhiệm
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ==================================================
+           INTRO
+      ================================================== -->
+
+      <section class="intro-box">
+        <span class="floating-star star-one">✦</span>
+        <span class="floating-star star-two">✧</span>
+
+        <div class="intro-content">
+          <span class="badge">
+            Báo cáo thực hành · Chủ đề 3
+          </span>
+
+          <h1>
+            Thực hành đặt yêu cầu rõ ràng để AI hỗ trợ học tập
+          </h1>
+
+          <p>
+            Bài thực hành phân tích sự khác biệt giữa prompt cơ bản,
+            prompt có cấu trúc và prompt nâng cao, từ đó xây dựng
+            nguyên tắc viết yêu cầu rõ ràng, có định hướng và phù hợp
+            với từng đối tượng người dùng.
+          </p>
+
+          <a
+            class="pdf-button"
+            href="./pdf/bai3-viet-prompt-hieu-qua-cho-tac-vu-hoc-tap.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            ↓ Xem báo cáo PDF
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================================================
+           PHẦN 1
+      ================================================== -->
+
+      <section class="content-section reveal">
+
+        <div class="section-top">
+          <div class="section-number">01</div>
+
+          <div>
+            <p class="section-label">
+              Thử nghiệm thứ nhất
+            </p>
+
+            <h2 class="section-title">
+              Tóm tắt một tài liệu học thuật về kinh tế
+            </h2>
+
+            <p class="section-description">
+              Ba prompt được phát triển theo mức độ tăng dần về cấu trúc,
+              vai trò, yêu cầu đầu ra và khả năng phản biện.
+            </p>
+          </div>
+        </div>
+
+        <div class="prompt-grid">
+
+          <article class="prompt-card basic">
+            <span class="prompt-level">
+              Prompt 1 · Cơ bản
+            </span>
+
+            <h3>Yêu cầu trực tiếp</h3>
+
+            <div class="prompt-text">
+              “Hãy tóm tắt văn bản dưới đây cho tôi.”
+            </div>
+
+            <span class="prompt-tag">
+              Query · Truy vấn đơn giản
+            </span>
+          </article>
+
+          <article class="prompt-card improved">
+            <span class="prompt-level">
+              Prompt 2 · Cải tiến
+            </span>
+
+            <h3>Cấu trúc học thuật</h3>
+
+            <div class="prompt-text">
+              “Hãy tóm tắt văn bản trong khoảng 300 từ. Chia tóm tắt
+              thành các phần: Mục tiêu nghiên cứu, Phương pháp, Kết quả
+              chính và Kết luận. Sử dụng ngôn ngữ học thuật nhưng dễ hiểu.”
+            </div>
+
+            <span class="prompt-tag">
+              Formatting · Ràng buộc cấu trúc
+            </span>
+          </article>
+
+          <article class="prompt-card advanced">
+            <span class="prompt-level">
+              Prompt 3 · Nâng cao
+            </span>
+
+            <h3>Nhập vai chuyên gia</h3>
+
+            <div class="prompt-text">
+              “Bạn là một chuyên gia phân tích dữ liệu và nghiên cứu viên
+              cao cấp. Hãy đọc tài liệu và thực hiện:
+
+              <ol>
+                <li>Trích xuất 5 từ khóa quan trọng nhất.</li>
+                <li>Phân tích luận điểm chính của tác giả.</li>
+                <li>
+                  Tóm tắt theo cấu trúc Vấn đề – Giải pháp – Kết quả.
+                </li>
+                <li>
+                  Đưa ra hai hạn chế hoặc lỗ hổng của nghiên cứu.
+                </li>
+              </ol>
+            </div>
+
+            <span class="prompt-tag">
+              Persona · Task Decomposition
+            </span>
+          </article>
+
+        </div>
+
+        <div class="table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Prompt 1: Cơ bản</th>
+                <th>Prompt 2: Học thuật</th>
+                <th>Prompt 3: Sáng tạo</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Câu lệnh mẫu</td>
+                <td>“Hãy tóm tắt văn bản…”</td>
+                <td>
+                  “Tóm tắt trong 300 từ, chia thành Mục tiêu,
+                  Phương pháp, Kết quả và Kết luận.”
+                </td>
+                <td>
+                  “Bạn là chuyên gia… phân tích Vấn đề – Giải pháp –
+                  Kết quả và tìm lỗ hổng.”
+                </td>
+              </tr>
+
+              <tr>
+                <td>Bản chất</td>
+                <td>
+                  <strong>Truy vấn:</strong>
+                  chỉ đưa ra yêu cầu thô.
+                </td>
+                <td>
+                  <strong>Định dạng:</strong>
+                  giới hạn cấu trúc và độ dài.
+                </td>
+                <td>
+                  <strong>Kỹ nghệ prompt:</strong>
+                  thiết lập vai trò và góc nhìn chuyên sâu.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Độ chính xác</td>
+                <td>
+                  <span class="rating-good">Khá:</span>
+                  AI tự chọn lọc thông tin theo thuật toán mặc định.
+                </td>
+                <td>
+                  <span class="rating-good">Tốt:</span>
+                  thông tin đi thẳng vào các mục người dùng cần.
+                </td>
+                <td>
+                  <span class="rating-best">Rất tốt:</span>
+                  AI bóc tách chi tiết và mối liên hệ logic.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Khả năng kiểm soát</td>
+                <td>Thấp, AI tự quyết định cách trình bày.</td>
+                <td>Trung bình, kiểm soát được khung nội dung.</td>
+                <td>
+                  Cao, kiểm soát tông giọng, phương pháp và đối tượng
+                  nhận tin.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Giá trị thặng dư</td>
+                <td>Chỉ tóm tắt thông tin có sẵn.</td>
+                <td>Thông tin được hệ thống hóa, dễ lưu trữ.</td>
+                <td>
+                  Cung cấp góc nhìn phản biện và phát hiện điểm thiếu sót.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Đối tượng phù hợp</td>
+                <td>Người dùng phổ thông cần nắm ý chính nhanh.</td>
+                <td>Sinh viên và nghiên cứu viên.</td>
+                <td>Nhà quản lý và chuyên gia phân tích.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ==================================================
+           PHẦN 2
+      ================================================== -->
+
+      <section class="content-section reveal">
+
+        <div class="section-top">
+          <div class="section-number">02</div>
+
+          <div>
+            <p class="section-label">
+              Thử nghiệm thứ hai
+            </p>
+
+            <h2 class="section-title">
+              Giải thích một khái niệm phức tạp: Biện chứng
+            </h2>
+
+            <p class="section-description">
+              Thử nghiệm cho thấy việc xác định đối tượng người đọc và
+              cách diễn đạt có ảnh hưởng lớn đến độ dễ hiểu của phản hồi.
+            </p>
+          </div>
+        </div>
+
+        <div class="prompt-grid">
+
+          <article class="prompt-card basic">
+            <span class="prompt-level">
+              Prompt 1 · Cơ bản
+            </span>
+
+            <h3>Tra cứu định nghĩa</h3>
+
+            <div class="prompt-text">
+              “Hãy giải thích biện chứng là gì?”
+            </div>
+
+            <span class="prompt-tag">
+              AI như một từ điển
+            </span>
+          </article>
+
+          <article class="prompt-card improved">
+            <span class="prompt-level">
+              Prompt 2 · Cải tiến
+            </span>
+
+            <h3>Giải thích cho sinh viên</h3>
+
+            <div class="prompt-text">
+              “Giải thích khái niệm biện chứng cho một sinh viên đại học.
+              Hãy đưa ra định nghĩa, các thành phần cấu tạo và một ví dụ
+              thực tế để minh họa.”
+            </div>
+
+            <span class="prompt-tag">
+              Đối tượng + Cấu trúc + Ví dụ
+            </span>
+          </article>
+
+          <article class="prompt-card advanced">
+            <span class="prompt-level">
+              Prompt 3 · Nâng cao
+            </span>
+
+            <h3>Giải thích cho trẻ 10 tuổi</h3>
+
+            <div class="prompt-text">
+              “Bạn là một giáo sư có khả năng diễn đạt điều phức tạp
+              thành đơn giản. Hãy giải thích khái niệm cho một đứa trẻ
+              10 tuổi:
+
+              <ol>
+                <li>Dùng một phép ẩn dụ gần gũi.</li>
+                <li>Tránh thuật ngữ chuyên môn.</li>
+                <li>Đặt một câu hỏi kiểm tra mức độ hiểu.</li>
+              </ol>
+            </div>
+
+            <span class="prompt-tag">
+              Analogy · Plain Language
+            </span>
+          </article>
+
+        </div>
+
+        <div class="table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Prompt 1: Cơ bản</th>
+                <th>Prompt 2: Học thuật</th>
+                <th>Prompt 3: Nhập vai</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Vai trò của AI</td>
+                <td>Máy tra cứu dữ liệu hoặc từ điển.</td>
+                <td>Trợ giảng hoặc giảng viên đại học.</td>
+                <td>Chuyên gia truyền thông hoặc giáo sư.</td>
+              </tr>
+
+              <tr>
+                <td>Độ sâu nội dung</td>
+                <td>
+                  Trung bình, chủ yếu liệt kê khái niệm cơ bản.
+                </td>
+                <td>
+                  Cao, hệ thống hóa kiến thức theo khung đào tạo.
+                </td>
+                <td>
+                  Rất cao, chuyển đổi kiến thức khó thành ngôn ngữ đơn giản.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Khả năng ứng dụng</td>
+                <td>Thấp, chủ yếu dùng để biết khái niệm.</td>
+                <td>Trung bình, dùng để ôn thi hoặc viết tiểu luận.</td>
+                <td>
+                  Rất cao, phù hợp cho giảng dạy và thuyết trình.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Độ nhiễu thuật ngữ</td>
+                <td>Nhiều thuật ngữ khó, có thể gây nản.</td>
+                <td>Vừa đủ, phù hợp với người có nền tảng.</td>
+                <td>Ngôn ngữ đời thường, dễ tiếp cận.</td>
+              </tr>
+
+              <tr>
+                <td>Tính tương tác</td>
+                <td>Không có.</td>
+                <td>Thấp, chủ yếu cung cấp thông tin.</td>
+                <td>
+                  Cao, có câu hỏi để kiểm tra mức độ hiểu bài.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ==================================================
+           PHẦN 3
+      ================================================== -->
+
+      <section class="content-section reveal">
+
+        <div class="section-top">
+          <div class="section-number">03</div>
+
+          <div>
+            <p class="section-label">
+              Phân tích kết quả
+            </p>
+
+            <h2 class="section-title">
+              Vì sao một số prompt hiệu quả hơn?
+            </h2>
+
+            <p class="section-description">
+              Mỗi cấp độ prompt bổ sung thêm những yếu tố giúp AI hiểu rõ
+              nhiệm vụ, giới hạn phạm vi và tạo đầu ra phù hợp hơn.
+            </p>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+
+          <article class="analysis-card">
+            <div class="analysis-index">01</div>
+
+            <h3>Prompt cơ bản</h3>
+
+            <p>
+              Chỉ bao gồm chỉ thị và dữ liệu đầu vào.
+            </p>
+
+            <ul>
+              <li>AI tự quyết định cấu trúc.</li>
+              <li>Phản hồi nhanh nhưng thiên về liệt kê.</li>
+              <li>Có thể bỏ sót các mối liên hệ quan trọng.</li>
+            </ul>
+          </article>
+
+          <article class="analysis-card">
+            <div class="analysis-index">02</div>
+
+            <h3>Prompt có cấu trúc</h3>
+
+            <p>
+              Bổ sung ràng buộc về độ dài, định dạng và các phần bắt buộc.
+            </p>
+
+            <ul>
+              <li>Đầu ra rõ ràng và chuyên nghiệp hơn.</li>
+              <li>Phù hợp với báo cáo học thuật.</li>
+              <li>
+                AI vẫn chủ yếu đóng vai trò máy tóm tắt.
+              </li>
+            </ul>
+          </article>
+
+          <article class="analysis-card">
+            <div class="analysis-index">03</div>
+
+            <h3>Prompt nâng cao</h3>
+
+            <p>
+              Thiết lập vai trò, chia nhỏ nhiệm vụ và yêu cầu đánh giá
+              nhiều chiều.
+            </p>
+
+            <ul>
+              <li>Trích xuất từ khóa và luận điểm.</li>
+              <li>Kết nối các biến số theo logic.</li>
+              <li>Nhận diện hạn chế hoặc lỗ hổng dữ liệu.</li>
+            </ul>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- ==================================================
+           PHẦN 4
+      ================================================== -->
+
+      <section class="content-section reveal">
+
+        <div class="section-top">
+          <div class="section-number">04</div>
+
+          <div>
+            <p class="section-label">
+              Framework
+            </p>
+
+            <h2 class="section-title">
+              Công thức C.R.E.A.T.E cho một prompt hiệu quả
+            </h2>
+
+            <p class="section-description">
+              Framework giúp người dùng xây dựng yêu cầu có bối cảnh,
+              dữ liệu, chỉ thị và cấu trúc rõ ràng.
+            </p>
+          </div>
+        </div>
+
+        <div class="create-grid">
+
+          <article class="create-card">
+            <div class="create-letter">C</div>
+
+            <div>
+              <h3>Context — Bối cảnh và vai trò</h3>
+
+              <p>
+                Không chỉ yêu cầu AI thực hiện công việc, hãy xác định
+                AI đang đóng vai trò gì.
+              </p>
+
+              <span class="create-example">
+                “Bạn là một nhà kinh tế học đang phân tích rủi ro
+                của thị trường mới nổi.”
+              </span>
+            </div>
+          </article>
+
+          <article class="create-card">
+            <div class="create-letter">R</div>
+
+            <div>
+              <h3>Relevant Data — Dữ liệu liên quan</h3>
+
+              <p>
+                Cung cấp dữ liệu đầu vào sạch, rõ ràng và phân tách
+                nội dung bằng dấu ngoặc kép hoặc ký hiệu.
+              </p>
+            </div>
+          </article>
+
+          <article class="create-card">
+            <div class="create-letter">E</div>
+
+            <div>
+              <h3>Explicit Instructions — Chỉ thị rõ ràng</h3>
+
+              <p>
+                Dùng động từ hành động cụ thể như trích xuất, phân loại,
+                đối chiếu, đánh giá hoặc phê bình.
+              </p>
+            </div>
+          </article>
+
+          <article class="create-card">
+            <div class="create-letter">A</div>
+
+            <div>
+              <h3>Adopt a Structure — Thiết lập cấu trúc</h3>
+
+              <p>
+                Yêu cầu định dạng đầu ra cụ thể như bảng, bullet points,
+                Markdown hoặc cấu trúc báo cáo.
+              </p>
+            </div>
+          </article>
+
+          <article class="create-card">
+            <div class="create-letter">T</div>
+
+            <div>
+              <h3>Task Decomposition — Chia nhỏ nhiệm vụ</h3>
+
+              <p>
+                Với yêu cầu phức tạp, chia thành bước 1, bước 2 và bước 3
+                để AI xử lý từng phần có hệ thống.
+              </p>
+            </div>
+          </article>
+
+          <article class="create-card">
+            <div class="create-letter">E</div>
+
+            <div>
+              <h3>Evaluation &amp; Refinement — Đánh giá và tinh chỉnh</h3>
+
+              <p>
+                Yêu cầu AI kiểm tra lại sự nhất quán, chỉ ra phần chưa chắc
+                chắn và đề xuất cách cải thiện đầu ra.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- ==================================================
+           PHẦN 5
+      ================================================== -->
+
+      <section class="content-section reveal">
+
+        <div class="section-top">
+          <div class="section-number">05</div>
+
+          <div>
+            <p class="section-label">
+              Mẹo thực hành
+            </p>
+
+            <h2 class="section-title">
+              Bốn mẹo “vàng” khi viết prompt
+            </h2>
+          </div>
+        </div>
+
+        <div class="tips-grid">
+
+          <article class="tip-card">
+            <div class="tip-number">01</div>
+
+            <h3>Few-shot prompting</h3>
+
+            <p>
+              Cung cấp một hoặc hai ví dụ mẫu để AI nhận diện phong cách,
+              cấu trúc và chất lượng đầu ra mà người dùng mong muốn.
+            </p>
+          </article>
+
+          <article class="tip-card">
+            <div class="tip-number">02</div>
+
+            <h3>Phân tích ngược</h3>
+
+            <p>
+              Không chỉ yêu cầu AI tóm tắt nội dung có sẵn, hãy yêu cầu
+              tìm điều còn thiếu, điểm yếu hoặc dữ liệu chưa được đề cập.
+            </p>
+          </article>
+
+          <article class="tip-card">
+            <div class="tip-number">03</div>
+
+            <h3>Ràng buộc ngôn ngữ</h3>
+
+            <p>
+              Xác định tông giọng, cấp độ từ vựng và đối tượng tiếp nhận,
+              chẳng hạn “ngôn ngữ học thuật nhưng dễ hiểu”.
+            </p>
+          </article>
+
+          <article class="tip-card">
+            <div class="tip-number">04</div>
+
+            <h3>Kiểm soát độ dài</h3>
+
+            <p>
+              Đặt giới hạn số từ, số ý hoặc số bullet points để tránh
+              phản hồi quá lan man hoặc quá sơ sài.
+            </p>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- ==================================================
+           KẾT LUẬN
+      ================================================== -->
+
+      <section class="final-box reveal">
+        <h2>Kết luận</h2>
+
+        <p>
+          Một prompt hiệu quả không chỉ nêu nhiệm vụ mà còn phải xác định
+          bối cảnh, đối tượng, dữ liệu, cấu trúc đầu ra và tiêu chí đánh giá.
+          Qua hai thử nghiệm, prompt nâng cao tạo ra kết quả có chiều sâu,
+          dễ kiểm soát và có giá trị phản biện cao hơn. Tuy nhiên, người dùng
+          vẫn cần kiểm tra lại thông tin và chịu trách nhiệm với sản phẩm
+          học tập cuối cùng.
+        </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1
+      }
+    );
+
+    revealItems.forEach((item, index) => {
+      item.style.transitionDelay = `${index * 0.05}s`;
+      observer.observe(item);
+    });
+  </script>
+
+</body>
+</html>

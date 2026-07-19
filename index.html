@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Portfolio 2026 | Hoàng Trúc Linh</title>
+
+    <!-- Font chữ -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* ==================================================
+           THIẾT LẬP CHUNG
+        ================================================== */
+
+        :root {
+            --blue-dark: #173360;
+            --blue-main: #758fc8;
+            --blue-light: #c9d7f5;
+            --blue-pale: #edf3ff;
+
+            --cream: #f8f6ee;
+            --lime: #e7f29d;
+            --white: #ffffff;
+
+            --text-main: #173360;
+            --text-light: #f9fbff;
+
+            --border: rgba(255, 255, 255, 0.58);
+            --glass: rgba(235, 242, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            color: var(--text-main);
+            background: var(--blue-pale);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ==================================================
+           THANH ĐIỀU HƯỚNG
+        ================================================== */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+
+            width: 100%;
+            height: 78px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            background: rgba(93, 120, 178, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 1.65rem;
+            font-style: italic;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.03em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.94rem;
+            font-weight: 600;
+        }
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+
+            width: 0;
+            height: 2px;
+
+            background: var(--lime);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ==================================================
+           HERO SECTION
+        ================================================== */
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 130px 7% 70px;
+
+            color: var(--white);
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 75% 25%,
+                    rgba(255, 255, 255, 0.25),
+                    transparent 27%
+                ),
+                radial-gradient(
+                    circle at 20% 75%,
+                    rgba(205, 226, 255, 0.35),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #7895cf 0%,
+                    #91a9d9 38%,
+                    #c9d9f7 100%
+                );
+        }
+
+        /* Họa tiết nền kiểu vải / mây */
+        .hero::before {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                repeating-linear-gradient(
+                    120deg,
+                    transparent 0 42px,
+                    rgba(255, 255, 255, 0.035) 43px 44px
+                ),
+                radial-gradient(
+                    ellipse at 50% 45%,
+                    rgba(255, 255, 255, 0.12),
+                    transparent 55%
+                );
+
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 5;
+
+            width: min(1240px, 100%);
+
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        /* ==================================================
+           NỘI DUNG BÊN TRÁI
+        ================================================== */
+
+        .hero-copy {
+            position: relative;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-bottom: 20px;
+
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 44px;
+            height: 1px;
+            background: var(--lime);
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 2;
+
+            max-width: 760px;
+
+            font-family: "Italiana", "Playfair Display", serif;
+            font-size: clamp(4.4rem, 8.6vw, 9.2rem);
+            font-weight: 400;
+            line-height: 0.77;
+            letter-spacing: -0.055em;
+            text-transform: uppercase;
+
+            text-shadow:
+                0 0 28px rgba(255, 255, 255, 0.18),
+                0 6px 22px rgba(33, 63, 120, 0.18);
+        }
+
+        .hero-title .line-two {
+            display: block;
+            margin-left: 18%;
+        }
+
+        .paper-note {
+            position: absolute;
+            z-index: 4;
+
+            top: 39%;
+            left: 4%;
+
+            padding: 12px 20px;
+
+            color: #263958;
+            background: var(--lime);
+
+            font-family: "Playfair Display", serif;
+            font-size: clamp(1rem, 1.7vw, 1.5rem);
+            font-style: italic;
+
+            box-shadow: 0 12px 26px rgba(46, 75, 129, 0.2);
+
+            transform: rotate(-6deg);
+        }
+
+        .paper-note::after {
+            content: "";
+
+            position: absolute;
+            right: 9px;
+            top: -7px;
+
+            width: 13px;
+            height: 13px;
+
+            border-radius: 50%;
+            background: #8aa3d3;
+        }
+
+        .year {
+            margin-top: 72px;
+
+            font-family: "Italiana", serif;
+            font-size: clamp(3.4rem, 6vw, 6.8rem);
+            line-height: 1;
+            letter-spacing: -0.04em;
+
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .hero-description {
+            max-width: 680px;
+            margin-top: 25px;
+
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.03rem;
+            line-height: 1.85;
+        }
+
+        .hero-description strong {
+            color: var(--white);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+
+            margin-top: 31px;
+        }
+
+        .button {
+            min-height: 50px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 0 23px;
+
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 999px;
+
+            color: var(--white);
+            font-weight: 700;
+
+            transition:
+                transform 0.3s ease,
+                background 0.3s ease,
+                color 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .button-primary {
+            color: var(--blue-dark);
+            background: var(--white);
+        }
+
+        .button-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(42, 67, 117, 0.22);
+        }
+
+        .button-secondary:hover {
+            color: var(--blue-dark);
+            background: var(--lime);
+            border-color: var(--lime);
+        }
+
+        /* ==================================================
+           CARD BÊN PHẢI
+        ================================================== */
+
+        .profile-side {
+            position: relative;
+            min-height: 580px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-card {
+            position: relative;
+            z-index: 4;
+
+            width: min(420px, 86%);
+            min-height: 515px;
+
+            padding: 34px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
+            border: 1px solid rgba(255, 255, 255, 0.54);
+            border-radius: 220px 220px 32px 32px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(245, 249, 255, 0.16),
+                    rgba(38, 73, 134, 0.28)
+                );
+
+            box-shadow:
+                0 35px 80px rgba(43, 68, 117, 0.25),
+                inset 0 0 50px rgba(255, 255, 255, 0.1);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: "TL";
+
+            position: absolute;
+            top: 30px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            font-family: "Italiana", serif;
+            font-size: 10rem;
+
+            color: rgba(255, 255, 255, 0.13);
+        }
+
+        .profile-card::after {
+            content: "";
+
+            position: absolute;
+            inset: 17px;
+
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            border-radius: 210px 210px 24px 24px;
+
+            pointer-events: none;
+        }
+
+        .profile-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-number {
+            font-family: "Italiana", serif;
+            font-size: 4.8rem;
+            line-height: 1;
+
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .profile-name {
+            margin-top: 10px;
+
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2rem, 3.4vw, 3.2rem);
+            font-weight: 500;
+            line-height: 1.08;
+        }
+
+        .profile-major {
+            margin-top: 16px;
+
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .mini-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            margin-top: 20px;
+        }
+
+        .mini-tags span {
+            padding: 8px 13px;
+
+            border: 1px solid rgba(255, 255, 255, 0.37);
+            border-radius: 999px;
+
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.08);
+
+            font-size: 0.74rem;
+        }
+
+        /* ==================================================
+           HỌA TIẾT TRANG TRÍ
+        ================================================== */
+
+        .sparkle {
+            position: absolute;
+            z-index: 3;
+
+            color: rgba(255, 255, 255, 0.9);
+            filter: drop-shadow(0 5px 12px rgba(56, 87, 144, 0.25));
+
+            animation: floatSparkle 5s ease-in-out infinite;
+        }
+
+        .sparkle::before {
+            content: "✦";
+            font-size: inherit;
+        }
+
+        .sparkle-one {
+            top: 14%;
+            left: 6%;
+            font-size: 4rem;
+        }
+
+        .sparkle-two {
+            top: 22%;
+            left: 16%;
+            font-size: 1.8rem;
+            animation-delay: -1.6s;
+        }
+
+        .sparkle-three {
+            top: 15%;
+            right: 9%;
+            font-size: 2.4rem;
+            animation-delay: -2.5s;
+        }
+
+        .sparkle-four {
+            bottom: 20%;
+            right: 5%;
+            font-size: 4.8rem;
+            animation-delay: -3.2s;
+        }
+
+        .sparkle-five {
+            bottom: 12%;
+            left: 13%;
+            font-size: 2rem;
+            animation-delay: -0.8s;
+        }
+
+        .moon {
+            position: absolute;
+            z-index: 2;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle at 30% 25%,
+                    #f8ffc8,
+                    #ddec9e 65%,
+                    #c6d78e 100%
+                );
+
+            border: 1px solid rgba(54, 77, 124, 0.25);
+
+            box-shadow:
+                inset -20px -15px 35px rgba(64, 91, 141, 0.1),
+                0 22px 50px rgba(43, 74, 133, 0.18);
+
+            animation: moonFloat 7s ease-in-out infinite;
+        }
+
+        .moon::before,
+        .moon::after {
+            content: "";
+            position: absolute;
+
+            border-radius: 46% 54% 38% 62%;
+
+            background: rgba(88, 111, 151, 0.18);
+        }
+
+        .moon::before {
+            width: 28%;
+            height: 19%;
+
+            top: 25%;
+            left: 20%;
+
+            transform: rotate(-19deg);
+        }
+
+        .moon::after {
+            width: 23%;
+            height: 14%;
+
+            bottom: 23%;
+            right: 16%;
+
+            transform: rotate(22deg);
+        }
+
+        .moon-left {
+            width: 160px;
+            height: 160px;
+
+            left: -70px;
+            bottom: 7%;
+        }
+
+        .moon-right {
+            width: 230px;
+            height: 230px;
+
+            right: -82px;
+            bottom: -40px;
+
+            animation-delay: -2.5s;
+        }
+
+        .orbit {
+            position: absolute;
+            z-index: 1;
+
+            width: 520px;
+            height: 520px;
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+
+            right: 5%;
+            top: 18%;
+
+            animation: rotateOrbit 30s linear infinite;
+        }
+
+        .orbit::before {
+            content: "";
+
+            position: absolute;
+            top: 50%;
+            left: -7px;
+
+            width: 13px;
+            height: 13px;
+
+            border-radius: 50%;
+            background: var(--lime);
+
+            box-shadow: 0 0 16px rgba(230, 242, 157, 0.7);
+        }
+
+        /* ==================================================
+           PHẦN GIỚI THIỆU NGẮN
+        ================================================== */
+
+        .intro-preview {
+            position: relative;
+            padding: 90px 7%;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    var(--blue-pale),
+                    #f9fbff
+                );
+        }
+
+        .section-heading {
+            width: min(1180px, 100%);
+            margin: 0 auto 38px;
+        }
+
+        .section-label {
+            color: var(--blue-main);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            max-width: 780px;
+            margin-top: 12px;
+
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            font-weight: 500;
+            line-height: 1.08;
+        }
+
+        .intro-grid {
+            width: min(1180px, 100%);
+            margin: 0 auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .info-card {
+            position: relative;
+            min-height: 285px;
+
+            padding: 31px;
+
+            border: 1px solid rgba(88, 116, 171, 0.15);
+            border-radius: 28px;
+
+            background: rgba(255, 255, 255, 0.72);
+
+            box-shadow: 0 20px 45px rgba(70, 100, 158, 0.1);
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 28px 56px rgba(70, 100, 158, 0.18);
+        }
+
+        .info-card-number {
+            font-family: "Italiana", serif;
+            font-size: 4.8rem;
+            line-height: 1;
+
+            color: rgba(117, 143, 200, 0.22);
+        }
+
+        .info-card h3 {
+            margin-top: 14px;
+
+            font-family: "Playfair Display", serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+        }
+
+        .info-card p {
+            margin-top: 15px;
+
+            color: #53688e;
+            font-size: 0.94rem;
+            line-height: 1.75;
+        }
+
+
+        /* ==================================================
+           PROJECTS + REFLECTION
+        ================================================== */
+        .cover-section{position:relative;overflow:hidden;padding:110px 7%;color:#fff;background:linear-gradient(rgba(45,76,137,.25),rgba(38,65,120,.34)),url("images/hero-blue.jpg") center/cover no-repeat,linear-gradient(135deg,#7895cf,#9eb5e4 52%,#d3e2fb)}
+        .cover-section::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 18%,rgba(255,255,255,.24),transparent 24%),radial-gradient(circle at 85% 80%,rgba(231,242,157,.16),transparent 22%),repeating-linear-gradient(120deg,transparent 0 42px,rgba(255,255,255,.035) 43px 44px);pointer-events:none}
+        .cover-inner{position:relative;z-index:2;width:min(1180px,100%);margin:auto}
+        .cover-section .section-label{color:rgba(255,255,255,.76)}
+        .cover-section .section-title{color:#fff;max-width:900px}
+        .cover-intro{max-width:760px;margin-top:20px;color:rgba(255,255,255,.84);line-height:1.8}
+        .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+        .project-card{position:relative;min-height:455px;display:flex;flex-direction:column;padding:38px;border:1px solid rgba(255,255,255,.28);border-radius:30px;background:linear-gradient(145deg,rgba(30,52,108,.66),rgba(100,75,133,.57));box-shadow:0 26px 60px rgba(14,33,75,.2);backdrop-filter:blur(14px);transition:.3s ease}
+        .project-card:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.58)}
+        .project-number{font-family:"Playfair Display",serif;font-size:4rem;font-style:italic;line-height:1;color:#c9b9ff}
+        .project-card h3{margin-top:18px;font-size:1.45rem;line-height:1.35}
+        .project-card p{margin-top:15px;color:rgba(255,255,255,.78);line-height:1.75}
+        .project-card strong{color:#fff}
+        .project-link{display:inline-flex;margin-top:auto;padding-top:26px;color:#f3a6cc;font-weight:700}
+        .project-link:hover{color:var(--lime)}
+        .project-icon{position:absolute;right:25px;top:22px;font-size:3rem;opacity:.58}
+        .summary-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:48px}
+        .reflection-card{padding:36px;border:1px solid rgba(255,255,255,.28);border-radius:30px;background:rgba(24,51,105,.52);box-shadow:0 26px 60px rgba(14,33,75,.2);backdrop-filter:blur(15px)}
+        .reflection-card.wide{grid-column:1/-1;display:grid;grid-template-columns:90px 1fr 270px;gap:28px;align-items:start}
+        .reflection-index{font-family:"Italiana",serif;font-size:4.2rem;color:rgba(255,255,255,.42)}
+        .reflection-card h3{margin-bottom:14px;font-family:"Playfair Display",serif;font-size:clamp(1.8rem,3vw,2.7rem);font-weight:500}
+        .reflection-card p{margin-top:11px;color:rgba(255,255,255,.82);line-height:1.82}
+        .reflection-quote{padding:24px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(231,242,157,.16));font-family:"Playfair Display",serif;font-style:italic;line-height:1.7}
+        .reflection-list{display:grid;gap:13px;margin-top:20px;list-style:none}
+        .reflection-list li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.8);line-height:1.65}
+        .reflection-list span{color:var(--lime);font-family:"Playfair Display",serif;font-style:italic}
+        .final-message{margin-top:24px;padding:42px;border:1px solid rgba(255,255,255,.3);border-radius:30px;background:linear-gradient(135deg,rgba(20,43,91,.8),rgba(93,121,183,.7));box-shadow:0 28px 70px rgba(19,43,88,.2)}
+        .final-message h3{font-family:"Italiana",serif;font-size:clamp(2.6rem,5vw,5rem);font-weight:400;line-height:1}
+        .final-message p{max-width:780px;margin-top:18px;color:rgba(255,255,255,.82);line-height:1.8}
+        footer{padding:24px 7%;color:rgba(255,255,255,.82);text-align:center;background:#0f2148;font-size:.9rem}
+
+        /* ==================================================
+           ANIMATION
+        ================================================== */
+
+        @keyframes floatSparkle {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-13px) rotate(7deg);
+            }
+        }
+
+        @keyframes moonFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        @keyframes rotateOrbit {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 1000px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .hero-copy {
+                text-align: center;
+            }
+
+            .eyebrow {
+                justify-content: center;
+            }
+
+            .hero-title {
+                margin-inline: auto;
+            }
+
+            .hero-title .line-two {
+                margin-left: 0;
+            }
+
+            .paper-note {
+                top: 43%;
+                left: 12%;
+            }
+
+            .hero-description {
+                margin-inline: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .profile-side {
+                min-height: 480px;
+            }
+
+            .profile-card {
+                min-height: 455px;
+            }
+
+            .orbit {
+                width: 430px;
+                height: 430px;
+
+                top: auto;
+                bottom: 60px;
+                right: 50%;
+
+                transform: translateX(50%);
+            }
+
+            .intro-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .reflection-card.wide { grid-template-columns: 70px 1fr; }
+            .reflection-quote { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 720px) {
+            .navbar {
+                height: 68px;
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 0.78rem;
+            }
+
+            .hero {
+                padding:
+                    110px
+                    5%
+                    55px;
+            }
+
+            .hero-title {
+                font-size: clamp(3.4rem, 18vw, 6rem);
+            }
+
+            .paper-note {
+                position: relative;
+                top: auto;
+                left: auto;
+
+                display: inline-block;
+                margin-top: 20px;
+            }
+
+            .year {
+                font-size: 3.7rem;
+            }
+
+            .hero-description {
+                font-size: 0.94rem;
+            }
+
+            .profile-card {
+                width: 95%;
+                padding: 28px;
+
+                border-radius: 170px 170px 28px 28px;
+            }
+
+            .profile-card::after {
+                border-radius: 160px 160px 21px 21px;
+            }
+
+            .sparkle-one {
+                font-size: 2.6rem;
+            }
+
+            .sparkle-four {
+                font-size: 3rem;
+            }
+
+            .moon-right {
+                width: 160px;
+                height: 160px;
+            }
+
+            .intro-preview { padding: 70px 5%; }
+            .cover-section { padding: 90px 5%; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .reflection-card.wide { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .nav-links a:nth-child(2) {
+                display: none;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .profile-side {
+                min-height: 430px;
+            }
+
+            .profile-card {
+                min-height: 415px;
+            }
+
+            .profile-number {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==============================================
+         THANH ĐIỀU HƯỚNG
+    =============================================== -->
+
+    <header class="navbar">
+        <a href="#home" class="logo">
+            Trúc Linh.
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Trang chủ</a>
+            <a href="#about">Giới thiệu</a>
+            <a href="#projects">Dự án</a>
+            <a href="#summary">Tổng kết</a>
+        </nav>
+    </header>
+
+    <!-- ==============================================
+         HERO
+    =============================================== -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <!-- Các họa tiết ngôi sao -->
+
+            <span class="sparkle sparkle-one"></span>
+            <span class="sparkle sparkle-two"></span>
+            <span class="sparkle sparkle-three"></span>
+            <span class="sparkle sparkle-four"></span>
+            <span class="sparkle sparkle-five"></span>
+
+            <!-- Mặt trăng -->
+
+            <div class="moon moon-left"></div>
+            <div class="moon moon-right"></div>
+
+            <!-- Quỹ đạo -->
+
+            <div class="orbit"></div>
+
+            <div class="hero-inner">
+
+                <!-- Nội dung chính -->
+
+                <div class="hero-copy">
+
+                    <p class="eyebrow">
+                        Digital Learning Portfolio · 2026
+                    </p>
+
+                    <h1 class="hero-title">
+                        Port
+                        <span class="line-two">
+                            folio
+                        </span>
+                    </h1>
+
+                    <div class="paper-note">
+                        welcome to my world
+                    </div>
+
+                    <div class="year">
+                        2026
+                    </div>
+
+                    <p class="hero-description">
+                        Xin chào, mình là
+                        <strong>Hoàng Trúc Linh</strong>,
+                        sinh viên ngành
+                        <strong>Kinh tế quốc tế</strong>
+                        tại
+                        <strong>
+                            Trường Đại học Kinh tế –
+                            Đại học Quốc gia Hà Nội
+                        </strong>.
+                        Đây là không gian lưu giữ hành trình học tập,
+                        sáng tạo nội dung số và khám phá những ứng dụng
+                        của công nghệ trong môi trường học thuật hiện đại.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a
+                            href="#projects"
+                            class="button button-primary"
+                        >
+                            Khám phá dự án
+                            <span>↗</span>
+                        </a>
+
+                        <a
+                            href="#about"
+                            class="button button-secondary"
+                        >
+                            Tìm hiểu về mình
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Card hồ sơ bên phải -->
+
+                <div class="profile-side">
+
+                    <article class="profile-card">
+
+                        <div class="profile-content">
+
+                            <div class="profile-number">
+                                01
+                            </div>
+
+                            <h2 class="profile-name">
+                                Hoàng<br>
+                                Trúc Linh
+                            </h2>
+
+                            <p class="profile-major">
+                                International Economics Student<br>
+                                University of Economics and Business –
+                                Vietnam National University, Hanoi
+                            </p>
+
+                            <div class="mini-tags">
+                                <span>Digital Art</span>
+                                <span>Economics</span>
+                                <span>Technology</span>
+                                <span>Languages</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================================
+             XEM TRƯỚC PHẦN GIỚI THIỆU
+        =============================================== -->
+
+        <section class="intro-preview" id="about">
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    About this portfolio
+                </p>
+
+                <h2 class="section-title">
+                    Học tập, sáng tạo và phát triển trong môi trường số.
+                </h2>
+
+            </div>
+
+            <div class="intro-grid">
+
+                <article class="info-card">
+
+                    <div class="info-card-number">
+                        01
+                    </div>
+
+                    <h3>Về bản thân</h3>
+
+                    <p>
+                        Mình có niềm đam mê đặc biệt với nghệ thuật kỹ thuật số, 
+                        chỉnh sửa hình ảnh theo các phong cách đa dạng như Y2K, "Old Money"
+                        hay lưu giữ nét đẹp truyền thống qua tà Áo dài Việt Nam. 
+                        Bên cạnh đó, mình cũng rất thích tìm hiểu về ngôn ngữ mới
+                        và thường xuyên theo dõi các bộ phim lãng mạn
+                    </p>
+
+                </article>
+
+                <article class="info-card">
+
+                    <div class="info-card-number">
+                        02
+                    </div>
+
+                    <h3>Mục tiêu học tập và định hướng phát triển cá nhân</h3>
+
+                    <p>
+                        Nắm vững các nguyên lý kinh tế cốt lõi,
+                        đồng thời cập nhật và làm chủ công nghệ mới
+                        để nâng cao hiệu suất học tập, tư duy phân tích
+                        và khả năng xử lý dữ liệu.
+
+                        Định hướng phát triển: Trở thành một nhân sự ngành kinh tế nhạy bén,
+                        có khả năng ứng dụng công nghệ số và tư duy phân tích dữ liệu
+                        vào thực tế công việc. Song song với đó là phát triển kỹ năng ngoại ngữ
+                        và tư duy thẩm mỹ để mở rộng cơ hội trong môi trường quốc tế.
+
+                    </p>
+
+                </article>
+
+                <article class="info-card">
+
+                    <div class="info-card-number">
+                        03
+                    </div>
+
+                    <h3>Mục tiêu Portfolio</h3>
+
+                    <p>
+                        Hệ thống hóa kỹ năng số, lưu trữ sản phẩm cá nhân
+                        và kết quả làm việc nhóm một cách khoa học,
+                        thuận tiện cho việc truy cập, chia sẻ
+                        và giới thiệu bản thân.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="cover-section" id="projects">
+          <div class="cover-inner">
+            <p class="section-label">02 · Selected Works</p>
+            <h2 class="section-title">Dự án học tập</h2>
+            <p class="cover-intro">Mỗi dự án dưới đây tóm tắt mục tiêu, cách thực hiện và sản phẩm cuối cùng của sáu bài học.</p>
+            <div class="projects-grid">
+              <article class="project-card reveal"><span class="project-icon">💻</span><div class="project-number">01</div><h3>Máy tính và thiết bị ngoại vi</h3><p><strong>Mục tiêu:</strong> Rèn luyện thao tác với máy tính, tệp tin và thư mục để quản lý học liệu số khoa học.</p><p><strong>Thực hiện:</strong> Tạo, đổi tên, sắp xếp và phân loại tài liệu theo từng môn học; nhận diện vai trò của thiết bị ngoại vi trong học tập.</p><p><strong>Sản phẩm:</strong> Hệ thống thư mục học tập rõ ràng, thuận tiện cho lưu trữ và truy xuất.</p><a class="project-link" href="bai1.html">Mở bài tập ↗</a></article>
+              <article class="project-card reveal"><span class="project-icon">🔎</span><div class="project-number">02</div><h3>Tìm kiếm & đánh giá thông tin học thuật</h3><p><strong>Mục tiêu:</strong> Tìm nguồn đáng tin cậy và đánh giá chất lượng thông tin học thuật.</p><p><strong>Thực hiện:</strong> Đánh giá nghiên cứu theo tác giả, cơ quan xuất bản, phương pháp nghiên cứu, hệ thống trích dẫn và tính cập nhật.</p><p><strong>Sản phẩm:</strong> Bảng đánh giá các nguồn nghiên cứu và bài viết về công nghệ trong dạy và học.</p><a class="project-link" href="bai2.html">Mở bài tập ↗</a></article>
+              <article class="project-card reveal"><span class="project-icon">✍️</span><div class="project-number">03</div><h3>Viết prompt hiệu quả cho học tập</h3><p><strong>Mục tiêu:</strong> Viết prompt rõ ràng để AI hỗ trợ giải thích, tóm tắt và tạo câu hỏi ôn tập.</p><p><strong>Thực hiện:</strong> Xây dựng prompt có vai trò, đối tượng người học, mục tiêu, cấu trúc đầu ra và yêu cầu ngôn ngữ; chủ đề là các rối loạn thần kinh mạn tính.</p><p><strong>Sản phẩm:</strong> Bản giải thích, bản tóm tắt bài báo và bộ câu hỏi ôn tập.</p><a class="project-link" href="bai3.html">Mở bài tập ↗</a></article>
+              <article class="project-card reveal"><span class="project-icon">🤝</span><div class="project-number">04</div><h3>Hợp tác trong môi trường số</h3><p><strong>Mục tiêu:</strong> Sử dụng công cụ trực tuyến để phối hợp làm việc nhóm.</p><p><strong>Thực hiện:</strong> Dùng Google Docs để soạn nội dung, Google Drive để lưu trữ và chia sẻ tệp, Google Meet để phân công và cập nhật tiến độ.</p><p><strong>Sản phẩm:</strong> Hồ sơ làm việc nhóm trực tuyến phục vụ dự án học tập.</p><a class="project-link" href="bai4.html">Mở bài tập ↗</a></article>
+              <article class="project-card reveal"><span class="project-icon">🎨</span><div class="project-number">05</div><h3>Sáng tạo nội dung số với AI tạo sinh</h3><p><strong>Mục tiêu:</strong> Khám phá vai trò của AI tạo sinh trong phát triển ý tưởng và thiết kế nội dung.</p><p><strong>Thực hiện:</strong> Thử nghiệm AI để brainstorm, tổng hợp thông tin và thiết kế infographic; đánh giá điểm mạnh và hạn chế.</p><p><strong>Sản phẩm:</strong> Infographic về những lưu ý dành cho người du lịch, phát triển với AI và Canva AI.</p><a class="project-link" href="bai5.html">Mở bài tập ↗</a></article>
+              <article class="project-card reveal"><span class="project-icon">⚖️</span><div class="project-number">06</div><h3>AI có trách nhiệm & liêm chính học thuật</h3><p><strong>Mục tiêu:</strong> Xác định ranh giới giữa hỗ trợ học tập hợp lý và gian lận học thuật khi dùng AI.</p><p><strong>Thực hiện:</strong> Dùng AI tổng hợp tài liệu, kiểm chứng bằng nguồn học thuật và báo cáo gốc; phân tích bản quyền, trích dẫn và nguy cơ phụ thuộc AI.</p><p><strong>Sản phẩm:</strong> Bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm.</p><a class="project-link" href="bai6.html">Mở bài tập ↗</a></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="cover-section" id="summary">
+          <div class="cover-inner">
+            <p class="section-label">03 · Reflection</p>
+            <h2 class="section-title">Tổng kết</h2>
+            <p class="cover-intro">Nhìn lại hành trình học tập, những kiến thức quan trọng, kỹ năng đã phát triển và các thách thức trong quá trình xây dựng Portfolio.</p>
+            <div class="summary-grid">
+              <article class="reflection-card wide reveal"><div class="reflection-index">01</div><div><h3>Trải nghiệm và cảm nhận cá nhân</h3><p>Quá trình xây dựng Portfolio này thực sự là một chuyến hành trình tự nhìn nhận lại bản thân rất ý nghĩa. Việc tự tay thiết kế và tổng hợp lại toàn bộ chặng đường học tập giúp mình nhận ra công nghệ không chỉ là những công cụ khô khan, mà là phương tiện tuyệt vời để kết nối, sáng tạo và nâng cao tư duy học thuật.</p></div><div class="reflection-quote">“Công nghệ trở nên ý nghĩa khi giúp con người kết nối, sáng tạo và phát triển tư duy.”</div></article>
+              <article class="reflection-card reveal"><div class="reflection-index">02</div><h3>Kiến thức quan trọng nhất</h3><ul class="reflection-list"><li><span>01</span>Hiểu rõ hơn về cách khai thác dữ liệu và thông tin số.</li><li><span>02</span>Có cái nhìn tổng quan về trí tuệ nhân tạo và tác động của AI tới các ngành nghề.</li><li><span>03</span>Nhận thức sâu sắc hơn về an toàn số và liêm chính học thuật.</li></ul></article>
+              <article class="reflection-card reveal"><div class="reflection-index">03</div><h3>Kỹ năng đã phát triển</h3><ul class="reflection-list"><li><span>01</span>Nâng cao năng lực giao tiếp và phối hợp làm việc nhóm trực tuyến.</li><li><span>02</span>Sử dụng Google Meet, Docs và Drive hiệu quả.</li><li><span>03</span>Biến ý tưởng và số liệu phức tạp thành sản phẩm trực quan, dễ hiểu.</li></ul></article>
+              <article class="reflection-card reveal"><div class="reflection-index">04</div><h3>Điểm tâm đắc nhất</h3><p>Mình tự hào nhất khi tự tay hệ thống hóa toàn bộ các bài tập thực hành thành một trang blog/website hoàn chỉnh. Việc nhìn thấy các sản phẩm từ bài phân tích dữ liệu đến ứng dụng AI được sắp xếp chỉn chu mang lại cảm giác cực kỳ thỏa mãn.</p></article>
+              <article class="reflection-card reveal"><div class="reflection-index">05</div><h3>Thách thức đã gặp</h3><p>Khó khăn lớn nhất là cân bằng thời gian và kỹ năng kỹ thuật khi bước đầu làm quen với việc thiết kế giao diện web sao cho vừa đảm bảo tính thẩm mỹ, vừa tối ưu trải nghiệm người đọc. Tuy nhiên, nhờ sự kiên trì và tìm tòi, mình đã vượt qua và hoàn thiện sản phẩm đúng như kỳ vọng.</p></article>
+            </div>
+            <div class="final-message reveal"><h3>Hành trình này kết thúc, nhưng quá trình học hỏi vẫn tiếp tục.</h3><p>Portfolio là dấu mốc giúp mình nhìn lại quá trình tiếp cận công nghệ số, phát triển kỹ năng học thuật và từng bước chuẩn bị cho môi trường làm việc quốc tế trong tương lai.</p></div>
+          </div>
+        </section>
+
+        <footer>© 2026 Hoàng Trúc Linh · Digital Learning Portfolio · UEB – VNU</footer>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealItems.forEach((item, index) => {
+      item.style.opacity = "0";
+      item.style.transform = "translateY(35px)";
+      item.style.transition = `opacity 0.75s ease ${index * 0.06}s, transform 0.75s ease ${index * 0.06}s`;
+      observer.observe(item);
+    });
+  </script>
+</body>
+</html>
